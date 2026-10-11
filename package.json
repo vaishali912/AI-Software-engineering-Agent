@@ -8,7 +8,9 @@
   ],
   "scripts": {
     "build": "turbo run build",
-    "dev": "turbo run dev",
+    "dev": "node packages/cli/dist/index.js live",
+    "live": "node packages/cli/dist/index.js live",
+    "start": "node packages/cli/dist/index.js live",
     "test": "turbo run test",
     "lint": "turbo run lint",
     "clean": "turbo run clean",

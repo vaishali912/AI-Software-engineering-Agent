@@ -35,6 +35,17 @@ program
     await executeUndoCommand({ workspace: options.workspace, checkpointId: options.checkpoint });
   });
 
+program
+  .command('live')
+  .alias('serve')
+  .description('Launch the live agent server and interactive web dashboard')
+  .option('-p, --port <port>', 'Server port (default: 3000)', (v) => parseInt(v, 10), 3000)
+  .option('-w, --workspace <path>', 'Workspace directory (default: current directory)')
+  .action(async (options: { port?: number; workspace?: string }) => {
+    const { executeServeCommand } = await import('./commands/serve.js');
+    await executeServeCommand(options);
+  });
+
 program.parseAsync(process.argv).catch((err) => {
   console.error('\x1b[31mFatal error:\x1b[0m', err);
   process.exit(1);
