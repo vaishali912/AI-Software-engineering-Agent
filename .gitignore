@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.turbo/
+.env
+.env.local
+.env.*.local
+*.log
+coverage/
+.DS_Store
+.forge/
+.forge-shadow-git/
