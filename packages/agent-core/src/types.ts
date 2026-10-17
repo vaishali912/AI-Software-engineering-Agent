@@ -312,7 +312,6 @@ export interface ToolParameterProperty {
 
 // ── Protocol Types (JSON-RPC over stdio/WebSocket) ───────────────────────────
 
-/** Client protocol event types */
 export enum ProtocolEventType {
   /** A text message from the agent */
   Message = 'message',
@@ -328,6 +327,14 @@ export enum ProtocolEventType {
   Error = 'error',
   /** Run completed */
   Done = 'done',
+  /** Active subagent transition (orchestrator, architect, developer, qa) */
+  SubagentTransition = 'subagent_transition',
+  /** Hierarchical Task DAG update */
+  TaskDagUpdate = 'task_dag_update',
+  /** Real-time terminal/compiler logs from sandbox server */
+  TerminalLog = 'terminal_log',
+  /** Sandbox server status update */
+  SandboxStatusChange = 'sandbox_status',
 }
 
 /** Base protocol event */
@@ -403,6 +410,64 @@ export interface DoneEvent extends ProtocolEvent {
   result: RunResult;
 }
 
+// ── Emergent Multi-Agent & Sandbox Extensions ────────────────────────────────
+
+/** Specialized Subagent Roles */
+export type AgentRole = 'orchestrator' | 'architect' | 'developer' | 'qa';
+
+/** A milestone node in the Task DAG */
+export interface TaskDagNode {
+  id: string;
+  title: string;
+  description: string;
+  role: AgentRole;
+  status: 'pending' | 'in_progress' | 'completed' | 'failed';
+  dependencies: string[];
+  verificationEvidence?: string;
+  filesTargeted?: string[];
+}
+
+/** Complete hierarchical Task DAG plan */
+export interface TaskDag {
+  milestones: TaskDagNode[];
+  activeMilestoneId?: string;
+  progressPercent: number;
+}
+
+/** Sandbox execution status */
+export type SandboxStatus = 'stopped' | 'starting' | 'running' | 'error' | 'rebuilding';
+
+/** Subagent transition event */
+export interface SubagentTransitionEvent extends ProtocolEvent {
+  type: ProtocolEventType.SubagentTransition;
+  fromRole?: AgentRole;
+  toRole: AgentRole;
+  reason: string;
+  milestoneId?: string;
+}
+
+/** Task DAG update event */
+export interface TaskDagUpdateEvent extends ProtocolEvent {
+  type: ProtocolEventType.TaskDagUpdate;
+  dag: TaskDag;
+}
+
+/** Terminal log event from live sandbox */
+export interface TerminalLogEvent extends ProtocolEvent {
+  type: ProtocolEventType.TerminalLog;
+  stream: 'stdout' | 'stderr' | 'system';
+  data: string;
+}
+
+/** Sandbox status update event */
+export interface SandboxStatusEvent extends ProtocolEvent {
+  type: ProtocolEventType.SandboxStatusChange;
+  status: SandboxStatus;
+  port?: number;
+  url?: string;
+  error?: string;
+}
+
 /** Union of all protocol events */
 export type ForgeEvent =
   | MessageEvent
@@ -411,7 +476,11 @@ export type ForgeEvent =
   | DiffEvent
   | StatusEvent
   | ErrorEvent
-  | DoneEvent;
+  | DoneEvent
+  | SubagentTransitionEvent
+  | TaskDagUpdateEvent
+  | TerminalLogEvent
+  | SandboxStatusEvent;
 
 // ── Audit Types (SAF-6, ENT-4) ──────────────────────────────────────────────
 

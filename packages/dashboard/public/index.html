@@ -6,226 +6,602 @@
   <title>Forge — AI Software Engineering Agent</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Header Bar -->
-  <header class="app-header">
-    <div class="header-left">
-      <div class="brand">
-        <div class="brand-icon">⚡</div>
-        <div class="brand-text">
-          <span class="brand-name">FORGE</span>
-          <span class="brand-badge">AI SWE AGENT</span>
+  <!-- Ambient Top Glow -->
+  <div class="ambient-glow"></div>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <div class="logo-mark">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="white" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="logo-text">Forge Studio</span>
+        <span class="version-tag">Autonomous</span>
+      </div>
+
+      <div class="nav-stack-pill" id="nav-stack-badge">
+        <span class="stack-dot"></span>
+        <span id="stack-label">React + TypeScript + SQLite</span>
+      </div>
+
+      <div class="nav-agent-badge" id="nav-agent-badge">
+        <div class="agent-avatar" id="agent-avatar-icon">👑</div>
+        <div class="agent-role-info">
+          <span class="agent-role-title" id="active-agent-role">Lead Orchestrator</span>
+          <span class="agent-status-pulse">Active</span>
         </div>
       </div>
-      <div class="status-indicator">
-        <span class="pulse-dot"></span>
-        <span id="engine-status-text">LIVE ENGINE ONLINE</span>
-      </div>
-    </div>
 
-    <div class="header-center">
-      <div class="workspace-badge" id="workspace-badge" title="Active Project Workspace">
-        📁 <span id="workspace-path-display">Loading workspace...</span>
+      <div class="nav-sandbox-badge" id="nav-sandbox-badge">
+        <span class="sandbox-dot green"></span>
+        <span class="sandbox-text" id="sandbox-badge-url">Live: :3001</span>
+        <button class="nav-icon-btn" id="btn-reload-sandbox-top" title="Refresh Live Sandbox">🔄</button>
+        <a href="http://localhost:3001" target="_blank" class="nav-icon-btn" id="btn-open-sandbox-external" title="Open in New Tab">↗</a>
       </div>
-    </div>
 
-    <div class="header-right">
-      <div class="stat-pill" title="Total active software engineering skills">
-        <span class="stat-num" id="stat-skills-count">18</span>
-        <span class="stat-label">Skills</span>
-      </div>
-      <div class="stat-pill" title="Registered PRD tools">
-        <span class="stat-num" id="stat-tools-count">10</span>
-        <span class="stat-label">Tools</span>
-      </div>
-      <div class="stat-pill" title="Shadow Git Snapshots taken">
-        <span class="stat-num" id="stat-checkpoints-count">0</span>
-        <span class="stat-label">Checkpoints</span>
-      </div>
-      <div class="mode-pill" title="Governed approval mode">
-        🛡️ COPILOT MODE
+      <div class="nav-actions">
+        <div class="live-pill" id="live-indicator">
+          <span class="pulse-dot"></span>
+          <span id="engine-status-text">Engine Online</span>
+        </div>
+        <a href="#console" class="btn-primary-pill">Open Studio</a>
       </div>
     </div>
   </header>
 
-  <!-- Main Container -->
-  <main class="main-layout">
-    <!-- Left Section: Interactive Agent Feed & Controller -->
-    <section class="feed-section">
-      <!-- Task Controller Box -->
-      <div class="task-card">
-        <div class="task-card-header">
-          <span class="task-title">Dispatch Engineering Task</span>
-          <span class="task-shortcut">Ctrl + Enter to run</span>
-        </div>
-        <div class="input-wrapper">
-          <textarea
-            id="task-input"
-            rows="3"
-            placeholder="Describe an engineering task (e.g. Inspect repository architecture, run test verification, or review pull request diffs)..."
-          ></textarea>
-        </div>
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-badge-wrapper">
+      <div class="hero-badge">
+        <span class="badge-icon">⚡</span>
+        <span class="badge-text">Emergent-Style Autonomous App Development Studio</span>
+        <span class="badge-arrow">→</span>
+      </div>
+    </div>
 
-        <!-- Quick Action Suggestion Chips -->
-        <div class="quick-chips">
-          <button class="chip-btn" data-task="Inspect repository architecture and list workspace structure">
-            🔍 Inspect Architecture
-          </button>
-          <button class="chip-btn" data-task="Run verification test suite to check for regressions">
-            🧪 Run Verification Tests
-          </button>
-          <button class="chip-btn" data-task="Check git status and pending changes in working tree">
-            🌿 Check Git Working Tree
-          </button>
-          <button class="chip-btn" data-task="Audit security boundaries and secret redactor rules">
-            🛡️ Security & Boundary Audit
-          </button>
-        </div>
+    <h1 class="hero-headline">
+      Build full-stack applications<br>
+      <span class="gradient-text">with hierarchical autonomous agents</span>
+    </h1>
 
-        <div class="task-card-footer">
-          <div class="task-status-hint" id="task-status-hint">
-            Ready to execute tasks with verified evidence & shadow checkpoints.
+    <p class="hero-subhead">
+      From natural language prompt to live running React & SQLite application.
+      Lead Orchestrator, System Architect, Fullstack Coder, and QA Auto-Healing — running live in an embedded dev sandbox.
+    </p>
+
+    <div class="hero-cta-group">
+      <a href="#console" class="btn-hero-primary">Launch Studio Workspace</a>
+      <a href="#features" class="btn-hero-secondary">Multi-Agent Architecture</a>
+    </div>
+  </section>
+
+  <!-- Live Application Showcase / Emergent-Style Dual-Pane Studio -->
+  <section class="console-section" id="console">
+    <div class="studio-wrapper">
+      
+      <!-- Top Studio Toolbar -->
+      <div class="studio-toolbar">
+        <div class="studio-toolbar-left">
+          <div class="window-controls">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
           </div>
-          <button id="btn-run-task" class="btn-primary">
-            <span class="btn-icon">⚡</span> Run Task
+          <div class="studio-title">
+            <span class="workspace-icon">⚡</span>
+            <span class="studio-name">Emergent Autonomous Studio</span>
+            <span class="badge-subtle" id="workspace-path-display">Loading workspace...</span>
+          </div>
+        </div>
+
+        <div class="studio-toolbar-right">
+          <div class="meta-tag"><span id="stat-skills-count">18</span> Skills</div>
+          <div class="meta-tag"><span id="stat-tools-count">10</span> Tools</div>
+          <button id="btn-quick-undo" class="btn-pill-undo" title="Rollback to last shadow git checkpoint">
+            ↺ 1-Click Rollback (<span id="stat-checkpoints-count">0</span>)
           </button>
+          <div class="meta-tag mode-tag">🛡️ SAF-1 Copilot</div>
         </div>
       </div>
 
-      <!-- Pending Approval Banner (Dynamic) -->
-      <div id="approval-banner" class="approval-banner hidden">
-        <div class="approval-header">
-          <div class="approval-title">
-            <span class="warning-icon">⚠</span>
-            <span>Human Approval Required (SAF-1)</span>
-          </div>
-          <span id="approval-risk-badge" class="risk-badge">HIGH RISK</span>
-        </div>
-        <p id="approval-desc" class="approval-description">The agent is requesting to execute a mutating action.</p>
-        <div class="approval-details">
-          <div class="detail-row">
-            <span class="detail-label">Tool:</span>
-            <span id="approval-tool-name" class="detail-code">edit_file</span>
-          </div>
-          <div class="detail-row">
-            <span class="detail-label">Arguments:</span>
-            <pre id="approval-args-pre" class="detail-pre">{}</pre>
-          </div>
-        </div>
-        <div class="approval-actions">
-          <button id="btn-approve" class="btn-action btn-approve">✔ Approve</button>
-          <button id="btn-approve-all" class="btn-action btn-approve-all">🛡️ Approve All (Remember Pattern)</button>
-          <button id="btn-reject" class="btn-action btn-reject">✖ Reject</button>
-        </div>
-      </div>
-
-      <!-- Live Event Timeline -->
-      <div class="timeline-container">
-        <div class="timeline-header">
-          <span class="timeline-title">Live Execution Timeline</span>
-          <button id="btn-clear-feed" class="btn-text">Clear Feed</button>
-        </div>
-        <div id="events-feed" class="events-feed">
-          <!-- Welcome Initial Event -->
-          <div class="event-card event-status">
-            <div class="event-header">
-              <span class="phase-badge phase-plan">READY</span>
-              <span class="event-time">Just now</span>
+      <!-- Dual Pane Studio Grid -->
+      <div class="studio-grid">
+        <!-- ════════════ LEFT PANE: Agent Reasoning, Task DAG & Approvals ════════════ -->
+        <div class="studio-left-pane">
+          <!-- 1. Task Dispatcher -->
+          <div class="dispatch-card">
+            <div class="dispatch-header">
+              <div class="dispatch-title-row">
+                <span class="sparkle-icon">✨</span>
+                <span class="dispatch-label">Natural Language App Prompt</span>
+              </div>
+              <span class="dispatch-hint">Ctrl + Enter to dispatch</span>
             </div>
-            <div class="event-body">
-              <strong>Forge Agent Core Initialized</strong>. System instructions, 18 engineering skills, and <code>AGENTS.md</code> policies are active. Submit any task above to watch live execution.
+            <div class="textarea-wrapper">
+              <textarea
+                id="task-input"
+                rows="3"
+                placeholder="Describe the application you want to build (e.g. 'Build a kanban project tracker with SQLite and React', or 'Add markdown export to docs hub')..."
+              ></textarea>
+            </div>
+
+            <!-- Starter Prompt Chips -->
+            <div class="chips-container">
+              <button class="chip" data-task="Build a kanban project tracker with SQLite and React">
+                📋 Kanban App (React + SQLite)
+              </button>
+              <button class="chip" data-task="Build a realtime metrics analytics dashboard with charts and filters">
+                📊 Analytics Dashboard
+              </button>
+              <button class="chip" data-task="Inspect repository architecture and verify system design">
+                🔍 Inspect Architecture
+              </button>
+              <button class="chip" data-task="Run verification test suite and auto-heal any compile errors">
+                🧪 Verify & Auto-Heal
+              </button>
+            </div>
+
+            <div class="dispatch-footer">
+              <div class="dispatch-status-container">
+                <span class="status-indicator-dot"></span>
+                <span id="task-status-hint" class="status-hint">Ready to build. Multi-agent hierarchy active.</span>
+              </div>
+              <button id="btn-run-task" class="btn-dispatch">
+                <span class="btn-sparkle">⚡</span> Build & Launch App
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Task DAG / Milestone Plan Checklist -->
+          <div class="dag-panel-card">
+            <div class="dag-header">
+              <div class="dag-title-row">
+                <span class="dag-icon">🗺️</span>
+                <span class="dag-title">Plan Milestone DAG</span>
+                <span class="dag-badge" id="dag-progress-badge">0 / 5 Complete</span>
+              </div>
+              <span class="dag-subtext">Multi-agent delegation</span>
+            </div>
+            
+            <div class="dag-progress-track">
+              <div class="dag-progress-bar" id="dag-progress-bar" style="width: 0%"></div>
+            </div>
+
+            <div class="dag-milestones-list" id="dag-milestones-container">
+              <!-- Default Initial Milestones -->
+              <div class="milestone-node pending" id="node-m1">
+                <div class="node-status-icon">📐</div>
+                <div class="node-details">
+                  <div class="node-title-row">
+                    <span class="node-name">System Architecture & Data Schema</span>
+                    <span class="role-pill pill-architect">Architect</span>
+                  </div>
+                  <span class="node-desc">Directory manifesto, schema models, API contracts</span>
+                </div>
+                <span class="node-state-pill">Pending</span>
+              </div>
+
+              <div class="milestone-node pending" id="node-m2">
+                <div class="node-status-icon">⚙️</div>
+                <div class="node-details">
+                  <div class="node-title-row">
+                    <span class="node-name">Backend API & SQLite Data Layer</span>
+                    <span class="role-pill pill-developer">Developer</span>
+                  </div>
+                  <span class="node-desc">API endpoints, database migrations, controllers</span>
+                </div>
+                <span class="node-state-pill">Pending</span>
+              </div>
+
+              <div class="milestone-node pending" id="node-m3">
+                <div class="node-status-icon">🎨</div>
+                <div class="node-details">
+                  <div class="node-title-row">
+                    <span class="node-name">Reactive Frontend UI & State</span>
+                    <span class="role-pill pill-developer">Developer</span>
+                  </div>
+                  <span class="node-desc">Interactive components, views, styling, responsive layouts</span>
+                </div>
+                <span class="node-state-pill">Pending</span>
+              </div>
+
+              <div class="milestone-node pending" id="node-m4">
+                <div class="node-status-icon">🛡️</div>
+                <div class="node-details">
+                  <div class="node-title-row">
+                    <span class="node-name">QA Verification & Auto-Healing</span>
+                    <span class="role-pill pill-qa">QA Healer</span>
+                  </div>
+                  <span class="node-desc">Build test run, error log parsing, autonomous patch loop</span>
+                </div>
+                <span class="node-state-pill">Pending</span>
+              </div>
+
+              <div class="milestone-node pending" id="node-m5">
+                <div class="node-status-icon">🚀</div>
+                <div class="node-details">
+                  <div class="node-title-row">
+                    <span class="node-name">Live Sandbox Server Supervise</span>
+                    <span class="role-pill pill-orchestrator">Orchestrator</span>
+                  </div>
+                  <span class="node-desc">Port 3001 live daemon boot & live iframe ready</span>
+                </div>
+                <span class="node-state-pill">Pending</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. SAF-1 Human Approval Banner -->
+          <div id="approval-banner" class="approval-card hidden">
+            <div class="approval-card-top">
+              <div class="approval-badge-warning">
+                <span>⚠</span> Human Approval Required (SAF-1)
+              </div>
+              <span id="approval-risk-badge" class="risk-pill">MUTATING ACTION</span>
+            </div>
+            <p id="approval-desc" class="approval-text">The agent is requesting to execute a write tool.</p>
+            <div class="approval-code-box">
+              <div class="code-box-line">
+                <span class="code-label">Tool:</span>
+                <code id="approval-tool-name">edit_file</code>
+              </div>
+              <pre id="approval-args-pre" class="code-pre">{}</pre>
+            </div>
+            <div class="approval-button-group">
+              <button id="btn-approve" class="btn-modal btn-confirm">✔ Approve</button>
+              <button id="btn-approve-all" class="btn-modal btn-remember">🛡️ Approve All for Pattern</button>
+              <button id="btn-reject" class="btn-modal btn-dismiss">✖ Reject</button>
+            </div>
+          </div>
+
+          <!-- 4. Live Conversation & Reasoning Feed -->
+          <div class="feed-container">
+            <div class="feed-header">
+              <div class="feed-header-left">
+                <span class="feed-title">Subagent Reasoning & Execution Stream</span>
+                <span class="feed-count-badge" id="feed-count">1 event</span>
+              </div>
+              <button id="btn-clear-feed" class="btn-clear">Clear</button>
+            </div>
+            <div id="events-feed" class="events-timeline">
+              <div class="event-item status-item">
+                <div class="event-item-meta">
+                  <span class="role-avatar-pill orchestrator">👑 Lead Orchestrator</span>
+                  <span class="phase-pill phase-ready">READY</span>
+                  <span class="event-stamp">Just now</span>
+                </div>
+                <div class="event-item-text">
+                  <strong>Forge Autonomous Studio Initialized</strong>. Specialized subagent hierarchy (Architect, Coder, QA/Debugger), live sandbox supervisor (:3001), and auto-healing engine are online.
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Right Section: Intelligence & Metadata Hub -->
-    <aside class="sidebar-section">
-      <!-- Tabs Navigation -->
-      <div class="sidebar-tabs">
-        <button class="tab-btn active" data-tab="tab-skills">
-          Skills (<span id="tab-skills-badge">18</span>)
-        </button>
-        <button class="tab-btn" data-tab="tab-checkpoints">
-          Checkpoints (<span id="tab-ckpt-badge">0</span>)
-        </button>
-        <button class="tab-btn" data-tab="tab-tools">
-          Tools (<span id="tab-tools-badge">10</span>)
-        </button>
-        <button class="tab-btn" data-tab="tab-standards">
-          Standards
-        </button>
-      </div>
-
-      <!-- Tab Content Area -->
-      <div class="tab-content-area">
-        <!-- Tab 1: Skills -->
-        <div id="tab-skills" class="tab-pane active">
-          <div class="pane-header">
-            <h3>Active Engineering Skills</h3>
-            <span class="pane-subtitle">Installed in <code>.agents/skills/</code></span>
-          </div>
-          <div id="skills-list" class="cards-list">
-            <div class="loading-spinner">Loading installed skills...</div>
-          </div>
-        </div>
-
-        <!-- Tab 2: Checkpoints & Undo -->
-        <div id="tab-checkpoints" class="tab-pane">
-          <div class="pane-header">
-            <h3>Shadow Git Checkpoints</h3>
-            <button id="btn-quick-undo" class="btn-secondary" title="Revert to last snapshot">
-              ↺ Quick Undo
+        <!-- ════════════ RIGHT PANE: Workspace & Live App Preview ════════════ -->
+        <div class="studio-right-pane">
+          <!-- Top Studio Right Tabs -->
+          <div class="right-tab-bar">
+            <button class="r-tab-btn active" data-tab="tab-preview">
+              <span class="tab-icon">🖥️</span> Live App Preview
+            </button>
+            <button class="r-tab-btn" data-tab="tab-explorer">
+              <span class="tab-icon">📁</span> File Explorer & Code
+            </button>
+            <button class="r-tab-btn" data-tab="tab-terminal">
+              <span class="tab-icon">📟</span> Terminal & Server Logs
+            </button>
+            <button class="r-tab-btn" data-tab="tab-checkpoints">
+              <span class="tab-icon">⏱️</span> Checkpoints (<span id="tab-ckpt-badge">0</span>)
             </button>
           </div>
-          <div id="checkpoints-list" class="cards-list">
-            <div class="empty-state">No checkpoints taken yet. Mutations automatically snapshot workspace.</div>
-          </div>
-        </div>
 
-        <!-- Tab 3: Tools -->
-        <div id="tab-tools" class="tab-pane">
-          <div class="pane-header">
-            <h3>Registered Agent Tools</h3>
-            <span class="pane-subtitle">Typed schemas per PRD Appendix A</span>
-          </div>
-          <div id="tools-list" class="cards-list">
-            <div class="loading-spinner">Loading tools...</div>
-          </div>
-        </div>
+          <!-- Tab 1: Live Interactive App Preview -->
+          <div id="tab-preview" class="r-pane active">
+            <!-- Sandbox Control Bar -->
+            <div class="sandbox-toolbar">
+              <div class="viewport-controls">
+                <button class="vp-btn active" data-vp="desktop" title="Desktop View (100%)">
+                  💻 Desktop
+                </button>
+                <button class="vp-btn" data-vp="tablet" title="Tablet View (768px)">
+                  📱 Tablet
+                </button>
+                <button class="vp-btn" data-vp="mobile" title="Mobile View (375px)">
+                  📲 Mobile
+                </button>
+              </div>
 
-        <!-- Tab 4: Standards -->
-        <div id="tab-standards" class="tab-pane">
-          <div class="pane-header">
-            <h3>Master Engineering Rules</h3>
-            <span class="pane-subtitle">Loaded from <code>AGENTS.md</code></span>
+              <div class="sandbox-url-bar">
+                <span class="lock-icon">🔒</span>
+                <input type="text" id="sandbox-url-input" value="http://localhost:3001/" readonly />
+                <button id="btn-refresh-iframe" class="icon-action-btn" title="Reload App">🔄</button>
+                <a href="http://localhost:3001" target="_blank" class="icon-action-btn" id="btn-open-preview-tab" title="Open in New Tab">↗</a>
+              </div>
+
+              <div class="sandbox-status-chip" id="sandbox-status-chip">
+                <span class="pulse-dot-green"></span>
+                <span id="sandbox-status-label">Sandbox Online (:3001)</span>
+              </div>
+            </div>
+
+            <!-- Embedded Sandbox Iframe Viewport -->
+            <div class="iframe-viewport-wrapper desktop" id="iframe-viewport-wrapper">
+              <iframe
+                id="sandbox-iframe"
+                src="http://localhost:3001"
+                title="Forge Live Sandbox Application"
+                allow="geolocation; microphone; camera; midi; vr; accelerometer; gyroscope; payment; ambient-light-sensor; encrypted-media"
+                sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts"
+              ></iframe>
+              <div class="iframe-overlay hidden" id="iframe-overlay">
+                <div class="loader-spinner"></div>
+                <span id="iframe-overlay-text">Compiling and launching dev server...</span>
+              </div>
+            </div>
           </div>
-          <div class="standards-view">
-            <div class="standard-block">
-              <h4>1. Understand Before Changing</h4>
-              <p>Inspect repository architecture, conventions, and config before proposing changes.</p>
+
+          <!-- Tab 2: File Explorer & Code Viewer -->
+          <div id="tab-explorer" class="r-pane">
+            <div class="explorer-layout">
+              <!-- Left: File Tree -->
+              <div class="explorer-tree-panel">
+                <div class="tree-panel-header">
+                  <span class="tree-header-title">Workspace Files</span>
+                  <button id="btn-refresh-files" class="btn-icon-xs" title="Refresh files">🔄</button>
+                </div>
+                <div class="file-tree-container" id="workspace-file-tree">
+                  <div class="loading-state">Loading workspace tree...</div>
+                </div>
+              </div>
+
+              <!-- Right: Code Viewer -->
+              <div class="explorer-code-panel">
+                <div class="code-panel-header">
+                  <span class="code-file-path" id="code-file-path">Select a file from tree</span>
+                  <div class="code-actions">
+                    <span class="code-file-size" id="code-file-size"></span>
+                    <button id="btn-copy-code" class="btn-pill-xs">Copy</button>
+                  </div>
+                </div>
+                <div class="code-panel-body" id="code-viewer-container">
+                  <pre id="code-viewer-content"><code class="language-typescript">// Click any file in the workspace tree on the left to inspect code.</code></pre>
+                </div>
+              </div>
             </div>
-            <div class="standard-block">
-              <h4>2. Plan Complex Changes</h4>
-              <p>Break complex tasks into small, verifiable steps. Preserve existing behavior.</p>
+          </div>
+
+          <!-- Tab 3: Terminal & Server Logs -->
+          <div id="tab-terminal" class="r-pane">
+            <div class="terminal-container">
+              <div class="terminal-toolbar">
+                <div class="terminal-dots">
+                  <span class="t-dot red"></span>
+                  <span class="t-dot yellow"></span>
+                  <span class="t-dot green"></span>
+                </div>
+                <span class="terminal-title">Sandbox Dev Server Console (Port 3001)</span>
+                <div class="terminal-actions">
+                  <label class="terminal-toggle">
+                    <input type="checkbox" id="chk-auto-scroll" checked /> Auto-scroll
+                  </label>
+                  <button id="btn-clear-terminal" class="btn-clear-terminal">Clear</button>
+                </div>
+              </div>
+              <div class="terminal-body" id="terminal-stream-container">
+                <pre id="terminal-stream-pre" class="terminal-pre">[sandbox] Dev server runner online on http://localhost:3001
+[sandbox] Streaming compiler, build logs, and runtime stdout/stderr...</pre>
+              </div>
             </div>
-            <div class="standard-block">
-              <h4>3. Test-Driven Verification</h4>
-              <p>Evidence before assertions. Never claim a test passed without execution evidence.</p>
-            </div>
-            <div class="standard-block">
-              <h4>4. Security & Boundary Guardrails</h4>
-              <p>Workspace containment (SAF-3), secret redaction (SAF-4), and approval gating (SAF-1).</p>
+          </div>
+
+          <!-- Tab 4: Checkpoints History -->
+          <div id="tab-checkpoints" class="r-pane">
+            <div class="checkpoints-panel">
+              <div class="pane-title-row">
+                <div class="ckpt-panel-title">
+                  <h4>Shadow Git Snapshots</h4>
+                  <span class="pane-tag">AG-3 Zero-Risk Rollback</span>
+                </div>
+                <button id="btn-quick-undo-tab" class="btn-pill-sm">↺ Revert to Last Snapshot</button>
+              </div>
+              <div id="checkpoints-list" class="items-list">
+                <div class="empty-state">No checkpoints yet. Mutations automatically snapshot workspace.</div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </aside>
-  </main>
+    </div>
+  </section>
+
+  <!-- Partner / Standard Alignment Strip -->
+  <section class="trust-strip">
+    <div class="trust-container">
+      <span class="trust-title">STANDARDIZED ON INDUSTRY OPEN SOURCE METHODOLOGY</span>
+      <div class="trust-badges">
+        <span class="trust-badge">Superpowers</span>
+        <span class="trust-badge">Anthropic Skills</span>
+        <span class="trust-badge">Awesome Copilot</span>
+        <span class="trust-badge">Vitest</span>
+        <span class="trust-badge">Turborepo</span>
+        <span class="trust-badge">Shadow Git</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature Showcase Cards (June.so Layout) -->
+  <section class="features-section" id="features">
+    <div class="features-container">
+      
+      <!-- Feature Card 1 -->
+      <div class="feature-card">
+        <div class="feature-text">
+          <div class="feature-pill-icon purple-pill">🛡️ SAF-1 Governance</div>
+          <h2 class="feature-title">Verify every action with zero blind trust</h2>
+          <p class="feature-desc">
+            Unlike unchecked agents that mutate your codebase, Forge enforces copilot mode.
+            Read operations in the workspace run automatically, while writes and destructive shell commands
+            require human review and approval.
+          </p>
+          <div class="feature-tags">
+            <span class="ftag">Command Risk Tiers</span>
+            <span class="ftag">Admin Blocklists</span>
+            <span class="ftag">Pattern Memory</span>
+          </div>
+        </div>
+        <div class="feature-visual">
+          <div class="mockup-card">
+            <div class="mockup-header">
+              <span class="mockup-dot yellow"></span>
+              <span class="mockup-title">Approval Engine (SAF-1)</span>
+            </div>
+            <div class="mockup-body">
+              <div class="mock-row">
+                <span class="mock-key">Tool:</span>
+                <span class="mock-val">edit_file (packages/agent-core/src/types.ts)</span>
+              </div>
+              <div class="mock-row">
+                <span class="mock-key">Risk:</span>
+                <span class="mock-badge amber">High Risk Mutation</span>
+              </div>
+              <div class="mock-actions">
+                <span class="mock-btn-approve">✔ Approve</span>
+                <span class="mock-btn-reject">✖ Reject</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Card 2 -->
+      <div class="feature-card reverse">
+        <div class="feature-text">
+          <div class="feature-pill-icon cyan-pill">↺ AG-3 Checkpointing</div>
+          <h2 class="feature-title">Zero-risk undo with shadow git snapshots</h2>
+          <p class="feature-desc">
+            Before applying any code edit or file deletion, Forge commits workspace state
+            into a dedicated shadow git branch. If an implementation plan fails or tests regress,
+            restore your original code instantly with a single click.
+          </p>
+          <div class="feature-tags">
+            <span class="ftag">Instant Rollback</span>
+            <span class="ftag">Shadow Git Refs</span>
+            <span class="ftag">Full Diffs</span>
+          </div>
+        </div>
+        <div class="feature-visual">
+          <div class="mockup-card">
+            <div class="mockup-header">
+              <span class="mockup-dot green"></span>
+              <span class="mockup-title">Checkpoint Timeline</span>
+            </div>
+            <div class="mockup-body">
+              <div class="ckpt-item">
+                <span class="ckpt-dot active"></span>
+                <div class="ckpt-info">
+                  <strong>ckpt-9b81a2</strong> - Before editing agent-loop.ts
+                  <span class="ckpt-time">2 mins ago</span>
+                </div>
+              </div>
+              <div class="ckpt-item">
+                <span class="ckpt-dot"></span>
+                <div class="ckpt-info">
+                  <strong>ckpt-4e710f</strong> - Before test suite execution
+                  <span class="ckpt-time">10 mins ago</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feature Card 3 -->
+      <div class="feature-card" id="skills">
+        <div class="feature-text">
+          <div class="feature-pill-icon emerald-pill">🧩 18 Reusable Skills</div>
+          <h2 class="feature-title">Disciplined software engineering skills</h2>
+          <p class="feature-desc">
+            Rather than installing hundreds of noisy skills, Forge combines the battle-tested
+            methodologies from Superpowers, Anthropic, and GitHub Copilot: TDD, systematic debugging,
+            architecture design, security audits, and regression verification.
+          </p>
+          <div class="feature-tags">
+            <span class="ftag">Brainstorming</span>
+            <span class="ftag">TDD Green/Red</span>
+            <span class="ftag">Security Audit</span>
+            <span class="ftag">MCP Development</span>
+          </div>
+        </div>
+        <div class="feature-visual">
+          <div class="mockup-card">
+            <div class="mockup-header">
+              <span class="mockup-dot purple"></span>
+              <span class="mockup-title">Skill Architecture</span>
+            </div>
+            <div class="mockup-grid">
+              <div class="grid-skill">
+                <strong>/test-driven-development</strong>
+                <span>Red-green-refactor loop with test evidence</span>
+              </div>
+              <div class="grid-skill">
+                <strong>/systematic-debugging</strong>
+                <span>Root-cause isolation before any code change</span>
+              </div>
+              <div class="grid-skill">
+                <strong>/security-audit</strong>
+                <span>OWASP top checks, path traversal & secret leaks</span>
+              </div>
+              <div class="grid-skill">
+                <strong>/architecture-design</strong>
+                <span>Domain boundaries, schemas & contract specs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Bottom CTA Banner -->
+  <section class="bottom-cta-section">
+    <div class="cta-box">
+      <h2 class="cta-headline">Ready to experience verified AI engineering?</h2>
+      <p class="cta-subhead">
+        Your live engine is currently running on port 3000 with 18 skills and full shadow git checkpointing.
+      </p>
+      <div class="cta-actions">
+        <a href="#console" class="btn-hero-primary">Dispatch Task Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clean Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="logo-mark">⚡</div>
+        <span class="logo-text">Forge AI Engineering Agent</span>
+      </div>
+      <div class="footer-links">
+        <span>© 2026 Forge Agent System</span>
+        <span>•</span>
+        <a href="#console">Live Dashboard</a>
+        <span>•</span>
+        <a href="#standards">Engineering Standards</a>
+        <span>•</span>
+        <a href="#skills">Skills Registry</a>
+      </div>
+    </div>
+  </footer>
 
   <script src="app.js"></script>
 </body>

@@ -26,6 +26,9 @@ import { CheckpointManager } from '../checkpointing/checkpoint.js';
 import { ContextEngine } from '../context/engine.js';
 import { SessionManager } from '../session/session.js';
 import { ModelClient, ModelProvider } from '../model/client.js';
+import { SandboxRunner } from '../sandbox/runner.js';
+import { MultiAgentCoordinator } from '../orchestrator/coordinator.js';
+import { resolveSafePath } from '../safety/boundary.js';
 
 export interface LiveServerConfig {
   port?: number;
@@ -157,6 +160,9 @@ export class LiveServer {
   private modelClient: ModelClient;
   private agentLoop: AgentLoop;
 
+  private sandboxRunner: SandboxRunner;
+  private coordinator: MultiAgentCoordinator;
+
   private activeRun: Run | null = null;
   private pendingApprovals: Map<string, ApprovalRequest> = new Map();
   private eventListeners: Set<(event: ForgeEvent) => void> = new Set();
@@ -177,6 +183,11 @@ export class LiveServer {
     const provider = config.modelProvider ?? new SmartLocalAgentProvider(this.workspacePath);
     this.modelClient = new ModelClient({ provider });
 
+    this.sandboxRunner = new SandboxRunner({
+      workspacePath: this.workspacePath,
+      defaultPort: 3001,
+    });
+
     this.agentLoop = new AgentLoop({
       workspacePath: this.workspacePath,
       modelClient: this.modelClient,
@@ -185,6 +196,17 @@ export class LiveServer {
       checkpointManager: this.checkpointManager,
       contextEngine: this.contextEngine,
       sessionManager: this.sessionManager,
+    });
+
+    this.coordinator = new MultiAgentCoordinator({
+      workspacePath: this.workspacePath,
+      modelClient: this.modelClient,
+      toolRegistry: this.toolRegistry,
+      approvalEngine: this.approvalEngine,
+      checkpointManager: this.checkpointManager,
+      contextEngine: this.contextEngine,
+      sessionManager: this.sessionManager,
+      sandboxRunner: this.sandboxRunner,
     });
 
     // Wire approvals
@@ -207,6 +229,34 @@ export class LiveServer {
     this.agentLoop.on('event', (evt) => {
       this.broadcastEvent(evt);
     });
+
+    // Wire coordinator events
+    this.coordinator.on('event', (evt) => {
+      this.broadcastEvent(evt);
+    });
+
+    // Wire sandbox runner logs & status
+    this.sandboxRunner.on('log', (entry) => {
+      this.broadcastEvent({
+        type: ProtocolEventType.TerminalLog,
+        runId: this.activeRun?.id as any,
+        stream: entry.stream,
+        data: entry.data,
+        timestamp: entry.timestamp,
+      });
+    });
+
+    this.sandboxRunner.on('status', (status, info) => {
+      this.broadcastEvent({
+        type: ProtocolEventType.SandboxStatusChange,
+        runId: this.activeRun?.id as any,
+        status,
+        port: info?.port,
+        url: info?.url,
+        error: info?.error,
+        timestamp: new Date(),
+      });
+    });
   }
 
   getToolRegistry(): ToolRegistry {
@@ -225,6 +275,13 @@ export class LiveServer {
    * Start the HTTP server
    */
   async start(): Promise<number> {
+    // Start sandbox runner in parallel
+    try {
+      await this.sandboxRunner.start();
+    } catch (err) {
+      console.warn('Sandbox auto-start warning:', err);
+    }
+
     return new Promise((resolve, reject) => {
       this.server = http.createServer(async (req, res) => {
         try {
@@ -250,6 +307,12 @@ export class LiveServer {
    * Stop the HTTP server
    */
   async stop(): Promise<void> {
+    try {
+      await this.sandboxRunner.stop();
+    } catch {
+      // ignore
+    }
+
     return new Promise((resolve) => {
       if (this.server) {
         this.server.close(() => resolve());
@@ -378,6 +441,7 @@ export class LiveServer {
       const body = await this.readJsonBody(req);
       const task = body.task;
       const files = body.files ?? [];
+      const mode = body.mode ?? 'multi-agent';
 
       if (!task || typeof task !== 'string') {
         res.writeHead(400, { 'Content-Type': 'application/json' });
@@ -388,14 +452,18 @@ export class LiveServer {
       // Execute task in background
       (async () => {
         try {
-          this.activeRun = await this.agentLoop.executeTask(task, files);
+          if (mode === 'single') {
+            this.activeRun = await this.agentLoop.executeTask(task, files);
+          } else {
+            this.activeRun = await this.coordinator.executeBuildTask(task);
+          }
         } catch (err) {
           console.error('Agent execution error:', err);
         }
       })();
 
       res.writeHead(202, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ status: 'started', task }));
+      res.end(JSON.stringify({ status: 'started', task, mode }));
       return;
     }
 
@@ -459,6 +527,115 @@ export class LiveServer {
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ success: true, decision }));
       return;
+    }
+
+    // 11. Task DAG
+    if (pathname === '/api/dag' && method === 'GET') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ dag: this.coordinator.getCurrentDag() }));
+      return;
+    }
+
+    // 12. Sandbox Server Status & Logs
+    if (pathname === '/api/sandbox/status' && method === 'GET') {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(
+        JSON.stringify({
+          status: this.sandboxRunner.getStatus(),
+          port: this.sandboxRunner.getPort(),
+          url: this.sandboxRunner.getUrl(),
+          logs: this.sandboxRunner.getLogs(60),
+        })
+      );
+      return;
+    }
+
+    // 13. Sandbox Server Start
+    if (pathname === '/api/sandbox/start' && method === 'POST') {
+      await this.sandboxRunner.start();
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(
+        JSON.stringify({
+          success: true,
+          status: this.sandboxRunner.getStatus(),
+          port: this.sandboxRunner.getPort(),
+          url: this.sandboxRunner.getUrl(),
+        })
+      );
+      return;
+    }
+
+    // 14. Sandbox Server Restart
+    if (pathname === '/api/sandbox/restart' && method === 'POST') {
+      await this.sandboxRunner.restart();
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(
+        JSON.stringify({
+          success: true,
+          status: this.sandboxRunner.getStatus(),
+          port: this.sandboxRunner.getPort(),
+          url: this.sandboxRunner.getUrl(),
+        })
+      );
+      return;
+    }
+
+    // 15. Sandbox Server Stop
+    if (pathname === '/api/sandbox/stop' && method === 'POST') {
+      await this.sandboxRunner.stop();
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ success: true, status: this.sandboxRunner.getStatus() }));
+      return;
+    }
+
+    // 16. Workspace File Tree
+    if (pathname === '/api/workspace/files' && method === 'GET') {
+      const files = await this.getWorkspaceFiles();
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ files }));
+      return;
+    }
+
+    // 17. Workspace File Content
+    if (pathname === '/api/workspace/file' && method === 'GET') {
+      const targetPath = parsedUrl.searchParams.get('path');
+      if (!targetPath) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: 'Query parameter "path" is required' }));
+        return;
+      }
+
+      const safeResult = resolveSafePath(targetPath, this.workspacePath);
+      if (!safeResult.safe) {
+        res.writeHead(403, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: safeResult.error }));
+        return;
+      }
+
+      try {
+        const stats = await fs.stat(safeResult.path);
+        if (stats.isDirectory()) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Path is a directory' }));
+          return;
+        }
+
+        const content = await fs.readFile(safeResult.path, 'utf-8');
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(
+          JSON.stringify({
+            path: path.relative(this.workspacePath, safeResult.path).replace(/\\/g, '/'),
+            size: stats.size,
+            content,
+          })
+        );
+        return;
+      } catch (err: unknown) {
+        const msg = err instanceof Error ? err.message : String(err);
+        res.writeHead(404, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: msg }));
+        return;
+      }
     }
 
     // ── Static Dashboard Files ────────────────────────────────────────────────
@@ -536,5 +713,40 @@ export class LiveServer {
     }
 
     return results;
+  }
+
+  private async getWorkspaceFiles(): Promise<Array<{ path: string; name: string; type: 'file' | 'dir'; size?: number }>> {
+    const list: Array<{ path: string; name: string; type: 'file' | 'dir'; size?: number }> = [];
+    const ignoreDirs = new Set(['node_modules', '.git', '.turbo', 'dist', '.gemini', 'coverage', '.tempmediaStorage', '.user_uploaded', '.system_generated']);
+
+    const traverse = async (currentDir: string, relPrefix = ''): Promise<void> => {
+      try {
+        const entries = await fs.readdir(currentDir, { withFileTypes: true });
+        for (const entry of entries) {
+          if (ignoreDirs.has(entry.name)) continue;
+          if (entry.name.startsWith('.')) continue;
+
+          const fullPath = path.join(currentDir, entry.name);
+          const relPath = relPrefix ? `${relPrefix}/${entry.name}` : entry.name;
+
+          if (entry.isDirectory()) {
+            list.push({ path: relPath, name: entry.name, type: 'dir' });
+            await traverse(fullPath, relPath);
+          } else if (entry.isFile()) {
+            try {
+              const stat = await fs.stat(fullPath);
+              list.push({ path: relPath, name: entry.name, type: 'file', size: stat.size });
+            } catch {
+              list.push({ path: relPath, name: entry.name, type: 'file' });
+            }
+          }
+        }
+      } catch {
+        // ignore errors
+      }
+    };
+
+    await traverse(this.workspacePath);
+    return list;
   }
 }
