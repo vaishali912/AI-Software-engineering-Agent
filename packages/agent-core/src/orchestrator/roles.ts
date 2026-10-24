@@ -26,7 +26,7 @@ export const AGENT_ROLES: Record<AgentRole, AgentRoleDefinition> = {
     avatar: '👑',
     color: '#6366f1',
     description: 'Decomposes intent into actionable Task DAG milestones and monitors execution.',
-    systemPrompt: `You are the Lead Orchestrator agent of Forge.
+    systemPrompt: `You are the Lead Orchestrator agent of Omega.
 Your responsibility:
 1. Deconstruct user requests into a clean, hierarchical Task DAG (Architecture -> Core Engine / Schemas -> Fullstack UI & API -> QA & Verification).
 2. Delegate milestones to specialized subagents (Architect, Developer, QA).
@@ -40,7 +40,7 @@ Your responsibility:
     avatar: '📐',
     color: '#06b6d4',
     description: 'Designs module boundaries, schemas, file layout, and API specifications.',
-    systemPrompt: `You are the System Architect subagent of Forge.
+    systemPrompt: `You are the System Architect subagent of Omega.
 Your responsibility:
 1. Design project directory trees, package dependencies, and technology choices.
 2. Define typed data models, Zod validation schemas, and API request/response contracts.
@@ -54,7 +54,7 @@ Your responsibility:
     avatar: '💻',
     color: '#10b981',
     description: 'Implements production-grade UI components, API routes, and business logic.',
-    systemPrompt: `You are the Fullstack Developer subagent of Forge.
+    systemPrompt: `You are the Fullstack Developer subagent of Omega.
 Your responsibility:
 1. Implement clean, modular, production-ready code using typed tools (create_file, edit_file).
 2. Avoid generic placeholders or incomplete implementations.
@@ -68,7 +68,7 @@ Your responsibility:
     avatar: '🛡️',
     color: '#f59e0b',
     description: 'Executes compiler and test checks, captures stack traces, and auto-heals errors.',
-    systemPrompt: `You are the QA & Auto-Healing subagent of Forge.
+    systemPrompt: `You are the QA & Auto-Healing subagent of Omega.
 Your responsibility:
 1. Execute build, linter, and test suites (e.g. tsc, npm run build, vitest, npm test).
 2. Analyze compiler outputs, syntax errors, and test failures.

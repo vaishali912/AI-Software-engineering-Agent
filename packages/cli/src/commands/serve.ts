@@ -19,7 +19,7 @@ export async function executeServeCommand(options: {
   // Look in packages/dashboard/public
   const staticDir = path.resolve(currentDir, '../../../dashboard/public');
 
-  console.log(`\x1b[1m\x1b[34mForge AI Engineering Agent\x1b[0m v0.1.0`);
+  console.log(`\x1b[1m\x1b[34mOmega AI Engineering Agent\x1b[0m v0.1.0`);
   console.log(`Workspace: \x1b[36m${workspacePath}\x1b[0m`);
   console.log(`Static Dashboard: \x1b[36m${staticDir}\x1b[0m\n`);
 
@@ -34,7 +34,7 @@ export async function executeServeCommand(options: {
 
   const boundPort = await server.start();
 
-  console.log(`\x1b[32m✔ Forge Live Server & Web Dashboard is online!\x1b[0m`);
+  console.log(`\x1b[32m✔ Omega Live Server & Web Dashboard is online!\x1b[0m`);
   console.log(`  ➜ Local Web Dashboard: \x1b[1m\x1b[36mhttp://localhost:${boundPort}\x1b[0m`);
   console.log(`  ➜ REST & SSE API:      \x1b[36mhttp://localhost:${boundPort}/api/status\x1b[0m`);
   console.log(`\nPress Ctrl+C to stop the live server.\n`);

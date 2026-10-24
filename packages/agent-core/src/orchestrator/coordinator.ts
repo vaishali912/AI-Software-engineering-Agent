@@ -248,10 +248,22 @@ export class MultiAgentCoordinator extends EventEmitter<CoordinatorEvents> {
 
     if (assistantMsg.toolCalls) {
       for (const call of assistantMsg.toolCalls) {
+        let parsedArgs: Record<string, unknown> = {};
+        try {
+          parsedArgs = JSON.parse(call.arguments || '{}');
+        } catch {
+          try {
+            const cleaned = (call.arguments || '{}').replace(/^```json?\s*/i, '').replace(/\s*```$/, '').trim();
+            parsedArgs = JSON.parse(cleaned);
+          } catch {
+            parsedArgs = { _raw: call.arguments, _parseError: true };
+          }
+        }
+
         const toolCall = this.sessionManager.addToolCall(
           step,
           call.name,
-          JSON.parse(call.arguments || '{}')
+          parsedArgs
         );
 
         this.emitEvent({

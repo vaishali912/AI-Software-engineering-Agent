@@ -1,18 +1,25 @@
 #!/usr/bin/env node
 
 /**
- * Forge CLI — AI Software Engineering Agent Entrypoint.
+ * Omega CLI — AI Software Engineering Agent Entrypoint.
  */
 
+import path from 'node:path';
 import { Command } from 'commander';
 import { executeRunCommand } from './commands/run.js';
 import { executeUndoCommand } from './commands/undo.js';
 
+// Phase V1: Deprecated alias notification for 'forge'
+const invokedBin = process.argv[1] ? path.basename(process.argv[1]).replace(/\.[cm]?js$/, '') : '';
+if (invokedBin === 'forge' || process.argv0 === 'forge') {
+  console.warn('\x1b[33mNotice: "forge" is now "omega". Please use "omega" in future releases.\x1b[0m');
+}
+
 const program = new Command();
 
 program
-  .name('forge')
-  .description('Forge — Enterprise AI Software Engineering Agent')
+  .name('omega')
+  .description('Omega — Enterprise AI Software Engineering Agent')
   .version('0.1.0');
 
 program

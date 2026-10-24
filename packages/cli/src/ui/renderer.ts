@@ -1,7 +1,7 @@
 /**
  * CLI Terminal Renderer.
  *
- * Formats Forge events, streaming text, diffs, tool executions,
+ * Formats Omega events, streaming text, diffs, tool executions,
  * and handles interactive terminal approval prompts.
  */
 

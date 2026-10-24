@@ -1,7 +1,25 @@
 /**
- * Forge Studio — Emergent-Style Autonomous App Development Studio
+ * Omega Studio — Autonomous Software Engineering Agent Dashboard
  * Client Application Logic
  */
+
+// ── Storage Migration (Phase V1 Compatibility) ──────────────────────────────
+(function migrateLocalStorage() {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && (key.startsWith('forge_') || key.startsWith('forge:'))) {
+        const newKey = key.replace(/^forge([_:])/, 'omega$1');
+        if (localStorage.getItem(newKey) === null) {
+          localStorage.setItem(newKey, localStorage.getItem(key));
+        }
+      }
+    }
+  } catch (_e) {
+    // Storage access may be restricted in some environments
+  }
+})();
 
 // ── Studio State ────────────────────────────────────────────────────────────
 let activeApprovalId = null;
@@ -593,15 +611,22 @@ async function decideApproval(decision) {
   if (!activeApprovalId) return;
 
   try {
-    await fetch(`/api/approvals/${activeApprovalId}/decide`, {
+    const res = await fetch(`/api/approvals/${activeApprovalId}/decide`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ decision }),
     });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({}));
+      throw new Error(errData.error || `Server responded with ${res.status}`);
+    }
     approvalBanner.classList.add('hidden');
     activeApprovalId = null;
   } catch (err) {
-    alert('Failed to submit approval: ' + err.message);
+    console.error('Failed to submit approval:', err);
+    if (taskStatusHint) {
+      taskStatusHint.textContent = `Approval error: ${err.message}`;
+    }
   }
 }
 
@@ -645,11 +670,11 @@ function renderEventCard(evt) {
       card.innerHTML = `
         <div class="event-item-meta">
           <span class="role-avatar-pill ${cfg.pillClass}">${cfg.icon} ${cfg.name}</span>
-          <span class="phase-pill phase-apply">TOOL: ${evt.toolName}</span>
+          <span class="phase-pill phase-apply">TOOL: ${escapeHtml(evt.toolName || 'tool')}</span>
           <span class="event-stamp">${timeStr}</span>
         </div>
         <div class="event-item-text">
-          <code>${evt.toolName}</code>
+          <code>${escapeHtml(evt.toolName || 'tool')}</code>
           <pre class="output-pre">${escapeHtml(argsJson)}</pre>
           ${outputHtml}
         </div>

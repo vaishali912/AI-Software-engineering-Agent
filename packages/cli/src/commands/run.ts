@@ -39,7 +39,7 @@ class LocalMockProvider implements ModelProvider {
         inputTokens: 150,
         outputTokens: 40,
       },
-      model: 'forge-default-model',
+      model: 'omega-default-model',
       finishReason: 'stop',
     };
   }
@@ -52,7 +52,7 @@ export async function executeRunCommand(
   const workspacePath = options.workspace || process.cwd();
   const renderer = new TerminalRenderer();
 
-  console.log(`\x1b[1m\x1b[34mForge AI Engineering Agent\x1b[0m v0.1.0`);
+  console.log(`\x1b[1m\x1b[34mOmega AI Engineering Agent\x1b[0m v0.1.0`);
   console.log(`Workspace: ${workspacePath}\n`);
 
   const toolRegistry = createToolRegistry();

@@ -1,11 +1,12 @@
 {
   "name": "@forge/dashboard",
   "version": "0.1.0",
-  "description": "Forge AI Engineering Agent — Live Web Dashboard",
+  "description": "Omega AI Engineering Agent — Live Web Dashboard",
   "type": "module",
   "scripts": {
     "build": "node -e \"console.log('Dashboard ready')\"",
     "typecheck": "node -e \"console.log('Dashboard ready')\"",
+    "test": "node tests/ui-contract.mjs",
     "start": "node ../cli/dist/index.js live"
   }
 }

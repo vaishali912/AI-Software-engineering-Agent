@@ -1,9 +1,10 @@
 {
   "name": "@forge/cli",
   "version": "0.1.0",
-  "description": "Forge CLI — Terminal interface for AI Software Engineering Agent",
+  "description": "Omega CLI — Terminal interface for AI Software Engineering Agent",
   "type": "module",
   "bin": {
+    "omega": "./dist/index.js",
     "forge": "./dist/index.js"
   },
   "main": "./dist/index.js",

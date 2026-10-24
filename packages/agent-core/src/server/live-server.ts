@@ -1,5 +1,5 @@
 /**
- * Live HTTP & SSE Server for Forge Agent Core.
+ * Live HTTP & SSE Server for Omega Agent Core.
  *
  * Exposes a REST + Server-Sent Events API for live agent interaction,
  * real-time event streaming, approval gating, and dashboard serving.
@@ -63,7 +63,7 @@ class SmartLocalAgentProvider implements ModelProvider {
           content: `All actions executed and verified. The repository state has been inspected, instructions applied adhering to AGENTS.md standards, and checkpoints recorded.`,
         },
         usage: { inputTokens: 420, outputTokens: 85 },
-        model: 'forge-local-frontier',
+        model: 'omega-local-frontier',
         finishReason: 'stop',
       };
     }
@@ -83,7 +83,7 @@ class SmartLocalAgentProvider implements ModelProvider {
           ],
         },
         usage: { inputTokens: 250, outputTokens: 60 },
-        model: 'forge-local-frontier',
+        model: 'omega-local-frontier',
         finishReason: 'tool_calls',
       };
     }
@@ -102,7 +102,7 @@ class SmartLocalAgentProvider implements ModelProvider {
           ],
         },
         usage: { inputTokens: 210, outputTokens: 55 },
-        model: 'forge-local-frontier',
+        model: 'omega-local-frontier',
         finishReason: 'tool_calls',
       };
     }
@@ -121,7 +121,7 @@ class SmartLocalAgentProvider implements ModelProvider {
           ],
         },
         usage: { inputTokens: 280, outputTokens: 65 },
-        model: 'forge-local-frontier',
+        model: 'omega-local-frontier',
         finishReason: 'tool_calls',
       };
     }

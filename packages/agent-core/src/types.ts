@@ -1,5 +1,5 @@
 /**
- * Core type definitions for the Forge agent system.
+ * Core type definitions for the Omega agent system.
  *
  * These types map directly to the PRD's data model (Appendix B)
  * and are shared across all packages.

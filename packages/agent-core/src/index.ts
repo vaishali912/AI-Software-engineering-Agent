@@ -1,7 +1,7 @@
 /**
  * @forge/agent-core
  *
- * Core engine for Forge AI Software Engineering Agent:
+ * Core engine for Omega AI Software Engineering Agent:
  * - Types and Protocol
  * - Agent Loop & Sessions
  * - Tool Runtime & Registry

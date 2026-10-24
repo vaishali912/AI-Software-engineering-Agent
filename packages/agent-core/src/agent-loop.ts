@@ -95,7 +95,7 @@ export class AgentLoop extends EventEmitter<AgentLoopEvents> {
 
     try {
       // 2. Prepare System Context (including AGENTS.md project rules)
-      const baseSystemPrompt = `You are Forge, an elite AI software engineering agent.
+      const baseSystemPrompt = `You are Omega, an elite AI software engineering agent.
 Your mission is to understand repositories, plan carefully, implement clean changes, verify thoroughly with tests, and summarize results.
 Always adhere to active project rules, write clean diffs, and inspect existing code before making changes.`;
 
@@ -164,10 +164,22 @@ Always adhere to active project rules, write clean diffs, and inspect existing c
 
         // Handle tool calls
         for (const call of assistantMsg.toolCalls) {
+          let parsedArgs: Record<string, unknown> = {};
+          try {
+            parsedArgs = JSON.parse(call.arguments || '{}');
+          } catch {
+            try {
+              const cleaned = (call.arguments || '{}').replace(/^```json?\s*/i, '').replace(/\s*```$/, '').trim();
+              parsedArgs = JSON.parse(cleaned);
+            } catch {
+              parsedArgs = { _raw: call.arguments, _parseError: true };
+            }
+          }
+
           const toolCall = this.sessionManager.addToolCall(
             step,
             call.name,
-            JSON.parse(call.arguments || '{}')
+            parsedArgs
           );
 
           this.emitEvent({

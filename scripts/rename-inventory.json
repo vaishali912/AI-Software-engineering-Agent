@@ -1,0 +1,1565 @@
+{
+  "timestamp": "2026-10-24T12:56:22.950Z",
+  "approvedExceptions": [
+    {
+      "file": "package.json",
+      "line": 2,
+      "content": "\"name\": \"forge\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/package.json",
+      "line": 2,
+      "content": "\"name\": \"@forge/agent-core\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/agent-loop.ts",
+      "line": 7,
+      "content": "* Emits ForgeEvents over an event emitter for streaming to clients.",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/agent-loop.ts",
+      "line": 16,
+      "content": "ForgeEvent,",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/agent-loop.ts",
+      "line": 39,
+      "content": "event: (evt: ForgeEvent) => void;",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/agent-loop.ts",
+      "line": 319,
+      "content": "private emitEvent(evt: ForgeEvent): void {",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/index.ts",
+      "line": 2,
+      "content": "* @forge/agent-core",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/orchestrator/coordinator.ts",
+      "line": 13,
+      "content": "ForgeEvent,",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/orchestrator/coordinator.ts",
+      "line": 42,
+      "content": "event: (evt: ForgeEvent) => void;",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/orchestrator/coordinator.ts",
+      "line": 371,
+      "content": "private emitEvent(evt: ForgeEvent): void {",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/protocol/messages.ts",
+      "line": 8,
+      "content": "import { ForgeEvent } from '../types.js';",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/protocol/messages.ts",
+      "line": 49,
+      "content": "* Helper to build an event notification from a ForgeEvent",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/protocol/messages.ts",
+      "line": 51,
+      "content": "export function createEventNotification(event: ForgeEvent): JsonRpcNotification<ForgeEvent> {",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/server/live-server.ts",
+      "line": 13,
+      "content": "ForgeEvent,",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/server/live-server.ts",
+      "line": 168,
+      "content": "private eventListeners: Set<(event: ForgeEvent) => void> = new Set();",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/server/live-server.ts",
+      "line": 169,
+      "content": "private recentEvents: ForgeEvent[] = [];",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/server/live-server.ts",
+      "line": 215,
+      "content": "const event: ForgeEvent = {",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/server/live-server.ts",
+      "line": 325,
+      "content": "private broadcastEvent(event: ForgeEvent): void {",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/server/live-server.ts",
+      "line": 483,
+      "content": "const listener = (event: ForgeEvent) => {",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/session/session.ts",
+      "line": 40,
+      "content": "this.fallbackSessionsDir = path.join(this.workspacePath, '.forge/sessions');",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/agent-core/src/types.ts",
+      "line": 472,
+      "content": "export type ForgeEvent =",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/cli/package.json",
+      "line": 2,
+      "content": "\"name\": \"@forge/cli\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/cli/package.json",
+      "line": 8,
+      "content": "\"forge\": \"./dist/index.js\"",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/cli/package.json",
+      "line": 20,
+      "content": "\"@forge/agent-core\": \"*\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/cli/src/commands/run.ts",
+      "line": 16,
+      "content": "} from '@forge/agent-core';",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/cli/src/commands/serve.ts",
+      "line": 7,
+      "content": "import { LiveServer } from '@forge/agent-core';",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/cli/src/commands/serve.ts",
+      "line": 8,
+      "content": "import { registerCoreTools } from '@forge/agent-core';",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/cli/src/commands/undo.ts",
+      "line": 7,
+      "content": "import { CheckpointManager, SessionManager } from '@forge/agent-core';",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/cli/src/ui/renderer.ts",
+      "line": 10,
+      "content": "ForgeEvent,",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/cli/src/ui/renderer.ts",
+      "line": 14,
+      "content": "} from '@forge/agent-core';",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/cli/src/ui/renderer.ts",
+      "line": 20,
+      "content": "renderEvent(event: ForgeEvent): void {",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/dashboard/package.json",
+      "line": 2,
+      "content": "\"name\": \"@forge/dashboard\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/package.json",
+      "line": 2,
+      "content": "\"name\": \"@forge/protocol\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/src/events/events.ts",
+      "line": 17,
+      "content": "export const ForgeEventTypeSchema = z.enum([",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/src/events/events.ts",
+      "line": 36,
+      "content": "export type ForgeEventType = z.infer<typeof ForgeEventTypeSchema>;",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/src/events/events.ts",
+      "line": 153,
+      "content": "// Unified ForgeEvent envelope schema:",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/src/events/events.ts",
+      "line": 154,
+      "content": "export const ForgeEventSchema = z.object({",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/src/events/events.ts",
+      "line": 156,
+      "content": "type: ForgeEventTypeSchema,",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/src/events/events.ts",
+      "line": 162,
+      "content": "export type ForgeEvent = z.infer<typeof ForgeEventSchema>;",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/src/events/jsonrpc.ts",
+      "line": 9,
+      "content": "import { ForgeEvent, ForgeEventSchema } from './events.js';",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/src/events/jsonrpc.ts",
+      "line": 81,
+      "content": "* Helper to build an event notification from a ForgeEvent",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/src/events/jsonrpc.ts",
+      "line": 83,
+      "content": "export function createEventNotification(event: ForgeEvent): JsonRpcNotification<ForgeEvent> {",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/src/events/jsonrpc.ts",
+      "line": 84,
+      "content": "ForgeEventSchema.parse(event);",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/src/index.ts",
+      "line": 2,
+      "content": "* @forge/protocol",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/tests/events.test.ts",
+      "line": 3,
+      "content": "ForgeEventSchema,",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/tests/events.test.ts",
+      "line": 4,
+      "content": "ForgeEventTypeSchema,",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/tests/events.test.ts",
+      "line": 47,
+      "content": "expect(ForgeEventTypeSchema.parse(t)).toBe(t);",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/tests/events.test.ts",
+      "line": 50,
+      "content": "expect(() => ForgeEventTypeSchema.parse('invalid.type')).toThrow();",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/tests/events.test.ts",
+      "line": 53,
+      "content": "it('validates a complete ForgeEvent envelope', () => {",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/tests/events.test.ts",
+      "line": 71,
+      "content": "const parsed = ForgeEventSchema.parse(event);",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "packages/protocol/tests/events.test.ts",
+      "line": 135,
+      "content": "it('creates JSON-RPC Notification for a ForgeEvent', () => {",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "README.md",
+      "line": 7,
+      "content": "- **Agent Core** (`@forge/agent-core`): Shared TypeScript package — agent loop, tool runtime, context engine, approval engine, checkpointing",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "README.md",
+      "line": 8,
+      "content": "- **CLI** (`@forge/cli`): Interactive terminal client using Ink",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "README.md",
+      "line": 9,
+      "content": "- **VS Code Extension** (`@forge/vscode-extension`): Chat panel, inline diffs, approvals",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "README.md",
+      "line": 10,
+      "content": "- **Model Gateway** (`@forge/gateway`): FastAPI service for model routing, auth, metering",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "README.md",
+      "line": 11,
+      "content": "- **Control Plane** (`@forge/control-plane`): FastAPI service for orgs, policies, audit",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "README.md",
+      "line": 12,
+      "content": "- **Dashboard** (`@forge/dashboard`): React + Vite admin interface",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/check-brand.mjs",
+      "line": 23,
+      "content": "/ForgeEvent/,                       // Protocol event type",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 26,
+      "content": "/@forge\\//,                         // Monorepo package scope (@forge/agent-core, etc.)",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 28,
+      "content": "/ForgeEvent/,                       // Protocol event interface",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 64,
+      "content": "if (filePath.includes('protocol') && /ForgeEvent/.test(line)) return true;",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 66,
+      "content": "if (/package\\.json$/.test(filePath) && /\"name\":\\s*\"@forge/.test(line)) return true;",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 13,
+      "content": "\"content\": \"\\\"name\\\": \\\"@forge/agent-core\\\",\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 19,
+      "content": "\"content\": \"* Emits ForgeEvents over an event emitter for streaming to clients.\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 25,
+      "content": "\"content\": \"ForgeEvent,\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 31,
+      "content": "\"content\": \"event: (evt: ForgeEvent) => void;\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 37,
+      "content": "\"content\": \"private emitEvent(evt: ForgeEvent): void {\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 43,
+      "content": "\"content\": \"* @forge/agent-core\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 49,
+      "content": "\"content\": \"ForgeEvent,\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 55,
+      "content": "\"content\": \"event: (evt: ForgeEvent) => void;\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 61,
+      "content": "\"content\": \"private emitEvent(evt: ForgeEvent): void {\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 67,
+      "content": "\"content\": \"import { ForgeEvent } from '../types.js';\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 73,
+      "content": "\"content\": \"* Helper to build an event notification from a ForgeEvent\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 79,
+      "content": "\"content\": \"export function createEventNotification(event: ForgeEvent): JsonRpcNotification<ForgeEvent> {\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 85,
+      "content": "\"content\": \"ForgeEvent,\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 91,
+      "content": "\"content\": \"private eventListeners: Set<(event: ForgeEvent) => void> = new Set();\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 97,
+      "content": "\"content\": \"private recentEvents: ForgeEvent[] = [];\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 103,
+      "content": "\"content\": \"const event: ForgeEvent = {\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 109,
+      "content": "\"content\": \"private broadcastEvent(event: ForgeEvent): void {\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 115,
+      "content": "\"content\": \"const listener = (event: ForgeEvent) => {\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 121,
+      "content": "\"content\": \"constructor(workspacePath: string, storeDir = '.forge/sessions') {\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 127,
+      "content": "\"content\": \"export type ForgeEvent =\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 133,
+      "content": "\"content\": \"\\\"name\\\": \\\"@forge/cli\\\",\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 145,
+      "content": "\"content\": \"\\\"@forge/agent-core\\\": \\\"*\\\",\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 151,
+      "content": "\"content\": \"} from '@forge/agent-core';\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 157,
+      "content": "\"content\": \"import { LiveServer } from '@forge/agent-core';\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 163,
+      "content": "\"content\": \"import { registerCoreTools } from '@forge/agent-core';\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 169,
+      "content": "\"content\": \"import { CheckpointManager, SessionManager } from '@forge/agent-core';\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 175,
+      "content": "\"content\": \"ForgeEvent,\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 181,
+      "content": "\"content\": \"} from '@forge/agent-core';\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 187,
+      "content": "\"content\": \"renderEvent(event: ForgeEvent): void {\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 193,
+      "content": "\"content\": \"\\\"name\\\": \\\"@forge/dashboard\\\",\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 199,
+      "content": "\"content\": \"\\\"name\\\": \\\"@forge/protocol\\\",\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 205,
+      "content": "\"content\": \"export const ForgeEventTypeSchema = z.enum([\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 211,
+      "content": "\"content\": \"export type ForgeEventType = z.infer<typeof ForgeEventTypeSchema>;\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 217,
+      "content": "\"content\": \"// Unified ForgeEvent envelope schema:\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 223,
+      "content": "\"content\": \"export const ForgeEventSchema = z.object({\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 229,
+      "content": "\"content\": \"type: ForgeEventTypeSchema,\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 235,
+      "content": "\"content\": \"export type ForgeEvent = z.infer<typeof ForgeEventSchema>;\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 241,
+      "content": "\"content\": \"import { ForgeEvent, ForgeEventSchema } from './events.js';\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 247,
+      "content": "\"content\": \"* Helper to build an event notification from a ForgeEvent\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 253,
+      "content": "\"content\": \"export function createEventNotification(event: ForgeEvent): JsonRpcNotification<ForgeEvent> {\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 259,
+      "content": "\"content\": \"ForgeEventSchema.parse(event);\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 265,
+      "content": "\"content\": \"* @forge/protocol\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 271,
+      "content": "\"content\": \"ForgeEventSchema,\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 277,
+      "content": "\"content\": \"ForgeEventTypeSchema,\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 283,
+      "content": "\"content\": \"expect(ForgeEventTypeSchema.parse(t)).toBe(t);\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 289,
+      "content": "\"content\": \"expect(() => ForgeEventTypeSchema.parse('invalid.type')).toThrow();\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 295,
+      "content": "\"content\": \"it('validates a complete ForgeEvent envelope', () => {\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 301,
+      "content": "\"content\": \"const parsed = ForgeEventSchema.parse(event);\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 307,
+      "content": "\"content\": \"it('creates JSON-RPC Notification for a ForgeEvent', () => {\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 313,
+      "content": "\"content\": \"- **Agent Core** (`@forge/agent-core`): Shared TypeScript package — agent loop, tool runtime, context engine, approval engine, checkpointing\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 319,
+      "content": "\"content\": \"- **CLI** (`@forge/cli`): Interactive terminal client using Ink\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 325,
+      "content": "\"content\": \"- **VS Code Extension** (`@forge/vscode-extension`): Chat panel, inline diffs, approvals\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 331,
+      "content": "\"content\": \"- **Model Gateway** (`@forge/gateway`): FastAPI service for model routing, auth, metering\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 337,
+      "content": "\"content\": \"- **Control Plane** (`@forge/control-plane`): FastAPI service for orgs, policies, audit\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 343,
+      "content": "\"content\": \"- **Dashboard** (`@forge/dashboard`): React + Vite admin interface\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 349,
+      "content": "\"content\": \"/ForgeEvent/,                       // Protocol event type\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 355,
+      "content": "\"content\": \"/@forge\\\\//,                         // Monorepo package scope (@forge/agent-core, etc.)\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 361,
+      "content": "\"content\": \"/ForgeEvent/,                       // Protocol event interface\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 367,
+      "content": "\"content\": \"if (filePath.includes('protocol') && /ForgeEvent/.test(line)) return true;\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 373,
+      "content": "\"content\": \"if (/package\\\\.json$/.test(filePath) && /\\\"name\\\":\\\\s*\\\"@forge/.test(line)) return true;\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 399,
+      "content": "\"file\": \".forge/sessions/f9feab2d-5ba4-45d9-8275-b42170ffdb4c.json\",",
+      "reason": "Approved internal exception (package name, protocol type, or persisted path)"
+    }
+  ],
+  "renamedItems": [
+    {
+      "file": ".agents/skills/executing-plans/SKILL.md",
+      "line": 22,
+      "before": "record that survives your own forgetting."
+    },
+    {
+      "file": ".agents/skills/finishing-a-development-branch/SKILL.md",
+      "line": 121,
+      "before": "Then create the pull/merge request against <base-branch> with the forge's"
+    },
+    {
+      "file": ".agents/skills/finishing-a-development-branch/SKILL.md",
+      "line": 122,
+      "before": "tooling — its CLI if one is available, or the creation URL most forges"
+    },
+    {
+      "file": ".agents/skills/test-driven-development/SKILL.md",
+      "line": 229,
+      "before": "| \"Already manually tested\" | Manual testing is ad-hoc: no record of what you covered, no way to re-run it when the code changes, easy to forget cases under pressure. \"Worked when I tried it\" ≠ comprehensive. Automated tests run the same way every time. |"
+    },
+    {
+      "file": ".forge/sessions/f9feab2d-5ba4-45d9-8275-b42170ffdb4c.json",
+      "line": 30,
+      "before": "\"output\": \"Directory: C:\\\\Users\\\\Saurabh Kumar\\\\Documents\\\\Projects\\\\Omega\\n---\\n📁 .agents/\\n📁 .forge/\\n📁 .git/\\n📁 .turbo/\\n📁 node_modules/\\n📁 packages/\\n📄 .gitignore (124 B)\\n📄 AGENTS.md (1.8 KB)\\n📄 Forge AI Software Engineering Agent PRD.docx (16.1 KB)\\n📄 package-lock.json (153.4 KB)\\n📄 package.json (903 B)\\n📄 README.md (1.4 KB)\\n📄 tsconfig.base.json (661 B)\\n📄 tsconfig.json (1.1 KB)\\n📄 turbo.json (493 B)\""
+    },
+    {
+      "file": ".gitignore",
+      "line": 11,
+      "before": ".forge/"
+    },
+    {
+      "file": ".gitignore",
+      "line": 12,
+      "before": ".forge-shadow-git/"
+    },
+    {
+      "file": "package.json",
+      "line": 5,
+      "before": "\"description\": \"Forge — AI Software Engineering Agent\","
+    },
+    {
+      "file": "packages/agent-core/src/checkpointing/checkpoint.ts",
+      "line": 35,
+      "before": "const forgeDir = path.join(this.workspacePath, '.forge-shadow-git');"
+    },
+    {
+      "file": "packages/agent-core/src/checkpointing/checkpoint.ts",
+      "line": 38,
+      "before": "} else if (fsSync.existsSync(forgeDir)) {"
+    },
+    {
+      "file": "packages/agent-core/src/checkpointing/checkpoint.ts",
+      "line": 39,
+      "before": "this.shadowDir = forgeDir;"
+    },
+    {
+      "file": "packages/agent-core/src/checkpointing/checkpoint.ts",
+      "line": 66,
+      "before": "// Ensure .omegaignore and .forgeignore patterns are excluded"
+    },
+    {
+      "file": "packages/agent-core/src/checkpointing/checkpoint.ts",
+      "line": 71,
+      "before": "const forgeIgnore = path.join(this.workspacePath, '.forgeignore');"
+    },
+    {
+      "file": "packages/agent-core/src/checkpointing/checkpoint.ts",
+      "line": 75,
+      "before": "if (fsSync.existsSync(forgeIgnore)) {"
+    },
+    {
+      "file": "packages/agent-core/src/checkpointing/checkpoint.ts",
+      "line": 76,
+      "before": "extraExcludes += '\\n' + fsSync.readFileSync(forgeIgnore, 'utf8');"
+    },
+    {
+      "file": "packages/agent-core/src/checkpointing/checkpoint.ts",
+      "line": 155,
+      "before": "// Compatibility fallback: try alt prefix (ckpt- vs omega-ckpt- vs forge-ckpt-)"
+    },
+    {
+      "file": "packages/agent-core/src/checkpointing/checkpoint.ts",
+      "line": 156,
+      "before": "const altRef = checkpoint.gitRef.startsWith('forge-')"
+    },
+    {
+      "file": "packages/agent-core/src/checkpointing/checkpoint.ts",
+      "line": 157,
+      "before": "? checkpoint.gitRef.replace('forge-', 'omega-')"
+    },
+    {
+      "file": "packages/agent-core/src/checkpointing/checkpoint.ts",
+      "line": 159,
+      "before": "? checkpoint.gitRef.replace('omega-', 'forge-')"
+    },
+    {
+      "file": "packages/agent-core/src/protocol/messages.ts",
+      "line": 2,
+      "before": "* JSON-RPC 2.0 Protocol Messages & Forge Event Envelopes."
+    },
+    {
+      "file": "packages/agent-core/src/protocol/messages.ts",
+      "line": 54,
+      "before": "method: `forge/event/${event.type}`,"
+    },
+    {
+      "file": "packages/agent-core/src/server/live-server.ts",
+      "line": 143,
+      "before": "model: 'forge-local-frontier',"
+    },
+    {
+      "file": "packages/cli/src/index.ts",
+      "line": 12,
+      "before": "// Phase V1: Deprecated alias notification for 'forge'"
+    },
+    {
+      "file": "packages/cli/src/index.ts",
+      "line": 14,
+      "before": "if (invokedBin === 'forge' || process.argv0 === 'forge') {"
+    },
+    {
+      "file": "packages/cli/src/index.ts",
+      "line": 15,
+      "before": "console.warn('\\x1b[33mNotice: \"forge\" is now \"omega\". Please use \"omega\" in future releases.\\x1b[0m');"
+    },
+    {
+      "file": "packages/dashboard/public/app.js",
+      "line": 12,
+      "before": "if (key && (key.startsWith('forge_') || key.startsWith('forge:'))) {"
+    },
+    {
+      "file": "packages/dashboard/public/app.js",
+      "line": 13,
+      "before": "const newKey = key.replace(/^forge([_:])/, 'omega$1');"
+    },
+    {
+      "file": "packages/dashboard/tests/ui-contract.mjs",
+      "line": 2,
+      "before": "* UI Contract Check Script for Omega / Forge Dashboard"
+    },
+    {
+      "file": "packages/protocol/package.json",
+      "line": 4,
+      "before": "\"description\": \"Forge protocol — typed schemas, entities, and streaming event envelopes\","
+    },
+    {
+      "file": "packages/protocol/src/events/jsonrpc.ts",
+      "line": 66,
+      "before": "* Standard and Forge-specific error codes"
+    },
+    {
+      "file": "packages/protocol/src/events/jsonrpc.ts",
+      "line": 87,
+      "before": "method: `forge/event/${event.type}`,"
+    },
+    {
+      "file": "packages/protocol/src/index.ts",
+      "line": 4,
+      "before": "* Single source of truth for Forge's domain entities,"
+    },
+    {
+      "file": "packages/protocol/tests/entities.test.ts",
+      "line": 341,
+      "before": "label: 'forge',"
+    },
+    {
+      "file": "packages/protocol/tests/events.test.ts",
+      "line": 115,
+      "before": "method: 'forge/task/start',"
+    },
+    {
+      "file": "packages/protocol/tests/events.test.ts",
+      "line": 152,
+      "before": "expect(notif.method).toBe('forge/event/log.message');"
+    },
+    {
+      "file": "packages/protocol/tests/events.test.ts",
+      "line": 155,
+      "before": "expect(JsonRpcNotificationSchema.parse(notif).method).toBe('forge/event/log.message');"
+    },
+    {
+      "file": "scripts/check-brand.mjs",
+      "line": 4,
+      "before": "* CI verification script that confirms Forge does not appear in visible"
+    },
+    {
+      "file": "scripts/check-brand.mjs",
+      "line": 21,
+      "before": "/@forge\\//,                         // Monorepo package scope"
+    },
+    {
+      "file": "scripts/check-brand.mjs",
+      "line": 22,
+      "before": "/\"name\":\\s*\"@?forge/,              // Package names"
+    },
+    {
+      "file": "scripts/check-brand.mjs",
+      "line": 26,
+      "before": "/\\.forge[\\\\\\/]sessions/,"
+    },
+    {
+      "file": "scripts/check-brand.mjs",
+      "line": 27,
+      "before": "/\\.forge/,                          // Backward compatibility reads"
+    },
+    {
+      "file": "scripts/check-brand.mjs",
+      "line": 30,
+      "before": "/[\"']forge[\"']\\s+is\\s+now\\s+[\"']omega[\"']/i,  // CLI deprecated alias notice (PRD Section 9 & 25)"
+    },
+    {
+      "file": "scripts/check-brand.mjs",
+      "line": 31,
+      "before": "/invokedBin === ['\"]forge['\"]/,     // CLI alias check (PRD Section 9 & 25)"
+    },
+    {
+      "file": "scripts/check-brand.mjs",
+      "line": 33,
+      "before": "/forge[_:]/,                        // LocalStorage migration prefixes (PRD Section 9 & 25)"
+    },
+    {
+      "file": "scripts/check-brand.mjs",
+      "line": 34,
+      "before": "/replace\\(\\/\\^forge/,               // LocalStorage migration regex"
+    },
+    {
+      "file": "scripts/check-brand.mjs",
+      "line": 53,
+      "before": "// Check if line contains Forge / forge in visible text"
+    },
+    {
+      "file": "scripts/check-brand.mjs",
+      "line": 54,
+      "before": "if (/forge/i.test(line)) {"
+    },
+    {
+      "file": "scripts/check-brand.mjs",
+      "line": 86,
+      "before": "console.log('🔍 Checking for unauthorized \"Forge\" brand text in user-facing surfaces...');"
+    },
+    {
+      "file": "scripts/check-brand.mjs",
+      "line": 95,
+      "before": "console.log('✅ No unauthorized \"Forge\" brand text found. All user-facing surfaces verified as Omega!');"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 4,
+      "before": "* Tooling for brand renaming from Forge to Omega."
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 27,
+      "before": "/\"name\":\\s*\"@?forge/,              // Package name in package.json"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 31,
+      "before": "/\\.forge[\\\\\\/]sessions/,            // Existing persisted session file paths"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 47,
+      "before": "{ pattern: /Forge — AI Software Engineering Agent/g, replacement: 'Omega — AI Software Engineering Agent' },"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 48,
+      "before": "{ pattern: /Forge AI Engineering Agent/g, replacement: 'Omega AI Engineering Agent' },"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 49,
+      "before": "{ pattern: /Forge AI Software Engineering Agent/g, replacement: 'Omega AI Software Engineering Agent' },"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 50,
+      "before": "{ pattern: /Forge Studio/g, replacement: 'Omega Studio' },"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 51,
+      "before": "{ pattern: /Forge Live Server/g, replacement: 'Omega Live Server' },"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 52,
+      "before": "{ pattern: /Forge Live Sandbox/g, replacement: 'Omega Live Sandbox' },"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 53,
+      "before": "{ pattern: /Forge Autonomous Studio/g, replacement: 'Omega Autonomous Studio' },"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 54,
+      "before": "{ pattern: /Forge Sandbox/g, replacement: 'Omega Sandbox' },"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 55,
+      "before": "{ pattern: /Forge Proof/g, replacement: 'Omega Proof' },"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 56,
+      "before": "{ pattern: /Forge CLI/g, replacement: 'Omega CLI' },"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 57,
+      "before": "{ pattern: /Forge Agent Core/g, replacement: 'Omega Agent Core' },"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 58,
+      "before": "{ pattern: /'forge-local-frontier'/g, replacement: \"'omega-local-frontier'\" },"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 59,
+      "before": "{ pattern: /name:\\s*'forge'/g, replacement: \"name: 'omega'\" },"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 60,
+      "before": "{ pattern: /forge live/g, replacement: 'omega live' },"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 65,
+      "before": "if (/package\\.json$/.test(filePath) && /\"@forge\\//.test(line)) return true;"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 67,
+      "before": "if (/package\\.json$/.test(filePath) && /\"name\":\\s*\"forge\"/.test(line)) return true;"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 68,
+      "before": "if (/package\\.json$/.test(filePath) && /\"forge\":/.test(line)) return true;"
+    },
+    {
+      "file": "scripts/rename-brand.mjs",
+      "line": 80,
+      "before": "if (/forge/i.test(line)) {"
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 7,
+      "before": "\"content\": \"\\\"name\\\": \\\"forge\\\",\","
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 139,
+      "before": "\"content\": \"\\\"forge\\\": \\\"./dist/index.js\\\"\","
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 381,
+      "before": "\"before\": \"record that survives your own forgetting.\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 386,
+      "before": "\"before\": \"Then create the pull/merge request against <base-branch> with the forge's\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 391,
+      "before": "\"before\": \"tooling — its CLI if one is available, or the creation URL most forges\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 396,
+      "before": "\"before\": \"| \\\"Already manually tested\\\" | Manual testing is ad-hoc: no record of what you covered, no way to re-run it when the code changes, easy to forget cases under pressure. \\\"Worked when I tried it\\\" ≠ comprehensive. Automated tests run the same way every time. |\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 401,
+      "before": "\"before\": \"\\\"output\\\": \\\"Directory: C:\\\\\\\\Users\\\\\\\\Saurabh Kumar\\\\\\\\Documents\\\\\\\\Projects\\\\\\\\Omega\\\\n---\\\\n📁 .agents/\\\\n📁 .forge/\\\\n📁 .git/\\\\n📁 .turbo/\\\\n📁 node_modules/\\\\n📁 packages/\\\\n📄 .gitignore (124 B)\\\\n📄 AGENTS.md (1.8 KB)\\\\n📄 Forge AI Software Engineering Agent PRD.docx (16.1 KB)\\\\n📄 package-lock.json (153.4 KB)\\\\n📄 package.json (903 B)\\\\n📄 README.md (1.4 KB)\\\\n📄 tsconfig.base.json (661 B)\\\\n📄 tsconfig.json (1.1 KB)\\\\n📄 turbo.json (493 B)\\\"\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 406,
+      "before": "\"before\": \".forge/\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 411,
+      "before": "\"before\": \".forge-shadow-git/\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 416,
+      "before": "\"before\": \"\\\"description\\\": \\\"Forge — AI Software Engineering Agent\\\",\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 421,
+      "before": "\"before\": \"\\\"description\\\": \\\"Forge agent core — agent loop, tool runtime, context engine, approvals, checkpointing\\\",\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 426,
+      "before": "\"before\": \"const baseSystemPrompt = `You are Forge, an elite AI software engineering agent.\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 431,
+      "before": "\"before\": \"this.shadowDir = path.join(this.workspacePath, config.shadowDirName ?? '.forge-shadow-git');\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 436,
+      "before": "\"before\": \"await this.runGit(`config user.name \\\"Forge Agent\\\"`);\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 441,
+      "before": "\"before\": \"await this.runGit(`config user.email \\\"agent@forge.local\\\"`);\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 446,
+      "before": "\"before\": \"* Core engine for Forge AI Software Engineering Agent:\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 451,
+      "before": "\"before\": \"content: 'You are the QA Auto-Healing engineer of Forge. Fix compiler, linter, and test errors surgically.',\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 456,
+      "before": "\"before\": \"systemPrompt: `You are the Lead Orchestrator agent of Forge.\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 461,
+      "before": "\"before\": \"systemPrompt: `You are the System Architect subagent of Forge.\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 466,
+      "before": "\"before\": \"systemPrompt: `You are the Fullstack Developer subagent of Forge.\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 471,
+      "before": "\"before\": \"systemPrompt: `You are the QA & Auto-Healing subagent of Forge.\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 476,
+      "before": "\"before\": \"* JSON-RPC 2.0 Protocol Messages & Forge Event Envelopes.\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 481,
+      "before": "\"before\": \"method: `forge/event/${event.type}`,\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 486,
+      "before": "\"before\": \"<title>Forge Sandbox — Live Application Preview</title>\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 491,
+      "before": "\"before\": \"<h2>⚡ Forge Live Sandbox Active</h2>\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 496,
+      "before": "\"before\": \"* Live HTTP & SSE Server for Forge Agent Core.\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 501,
+      "before": "\"before\": \"model: 'forge-local-frontier',\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 506,
+      "before": "\"before\": \"model: 'forge-local-frontier',\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 511,
+      "before": "\"before\": \"model: 'forge-local-frontier',\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 516,
+      "before": "\"before\": \"model: 'forge-local-frontier',\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 521,
+      "before": "\"before\": \"model: 'forge-local-frontier',\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 526,
+      "before": "\"before\": \"* Core type definitions for the Forge agent system.\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 531,
+      "before": "\"before\": \"\\\"description\\\": \\\"Forge CLI — Terminal interface for AI Software Engineering Agent\\\",\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 536,
+      "before": "\"before\": \"model: 'forge-default-model',\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 541,
+      "before": "\"before\": \"console.log(`\\\\x1b[1m\\\\x1b[34mForge AI Engineering Agent\\\\x1b[0m v0.1.0`);\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 546,
+      "before": "\"before\": \"console.log(`\\\\x1b[1m\\\\x1b[34mForge AI Engineering Agent\\\\x1b[0m v0.1.0`);\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 551,
+      "before": "\"before\": \"console.log(`\\\\x1b[32m✔ Forge Live Server & Web Dashboard is online!\\\\x1b[0m`);\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 556,
+      "before": "\"before\": \"* Forge CLI — AI Software Engineering Agent Entrypoint.\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 561,
+      "before": "\"before\": \".name('forge')\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 566,
+      "before": "\"before\": \".description('Forge — Enterprise AI Software Engineering Agent')\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 571,
+      "before": "\"before\": \"* Formats Forge events, streaming text, diffs, tool executions,\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 576,
+      "before": "\"before\": \"\\\"description\\\": \\\"Forge AI Engineering Agent — Live Web Dashboard\\\",\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 581,
+      "before": "\"before\": \"* Forge Studio — Emergent-Style Autonomous App Development Studio\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 586,
+      "before": "\"before\": \"<title>Forge — AI Software Engineering Agent</title>\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 591,
+      "before": "\"before\": \"<span class=\\\"logo-text\\\">Forge Studio</span>\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 596,
+      "before": "\"before\": \"<strong>Forge Autonomous Studio Initialized</strong>. Specialized subagent hierarchy (Architect, Coder, QA/Debugger), live sandbox supervisor (:3001), and auto-healing engine are online.\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 601,
+      "before": "\"before\": \"title=\\\"Forge Live Sandbox Application\\\"\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 606,
+      "before": "\"before\": \"Unlike unchecked agents that mutate your codebase, Forge enforces copilot mode.\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 611,
+      "before": "\"before\": \"Before applying any code edit or file deletion, Forge commits workspace state\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 616,
+      "before": "\"before\": \"Rather than installing hundreds of noisy skills, Forge combines the battle-tested\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 621,
+      "before": "\"before\": \"<span class=\\\"logo-text\\\">Forge AI Engineering Agent</span>\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 626,
+      "before": "\"before\": \"<span>© 2026 Forge Agent System</span>\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 631,
+      "before": "\"before\": \"Forge — Warm Editorial Reference Aesthetic (Section 4 Visual System)\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 636,
+      "before": "\"before\": \"* UI Contract Check Script for Omega / Forge Dashboard\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 641,
+      "before": "\"before\": \"\\\"description\\\": \\\"Forge protocol — typed schemas, entities, and streaming event envelopes\\\",\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 646,
+      "before": "\"before\": \"* Standard and Forge-specific error codes\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 651,
+      "before": "\"before\": \"method: `forge/event/${event.type}`,\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 656,
+      "before": "\"before\": \"* Single source of truth for Forge's domain entities,\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 661,
+      "before": "\"before\": \"label: 'forge',\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 666,
+      "before": "\"before\": \"method: 'forge/task/start',\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 671,
+      "before": "\"before\": \"expect(notif.method).toBe('forge/event/log.message');\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 676,
+      "before": "\"before\": \"expect(JsonRpcNotificationSchema.parse(notif).method).toBe('forge/event/log.message');\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 681,
+      "before": "\"before\": \"# Forge — AI Software Engineering Agent\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 686,
+      "before": "\"before\": \"* CI verification script that confirms Forge does not appear in visible\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 691,
+      "before": "\"before\": \"/@forge\\\\//,                         // Monorepo package scope\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 696,
+      "before": "\"before\": \"/\\\"name\\\":\\\\s*\\\"@?forge/,              // Package names\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 701,
+      "before": "\"before\": \"/\\\\.forge[\\\\\\\\\\\\/]sessions/,\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 706,
+      "before": "\"before\": \"/\\\\.forge/,                          // Backward compatibility reads\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 711,
+      "before": "\"before\": \"// Check if line contains Forge / forge in visible text\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 716,
+      "before": "\"before\": \"if (/forge/i.test(line)) {\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 721,
+      "before": "\"before\": \"console.log('🔍 Checking for unauthorized \\\"Forge\\\" brand text in user-facing surfaces...');\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 726,
+      "before": "\"before\": \"console.log('✅ No unauthorized \\\"Forge\\\" brand text found. All user-facing surfaces verified as Omega!');\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 731,
+      "before": "\"before\": \"* Tooling for brand renaming from Forge to Omega.\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 736,
+      "before": "\"before\": \"/\\\"name\\\":\\\\s*\\\"@?forge/,              // Package name in package.json\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 741,
+      "before": "\"before\": \"/\\\\.forge[\\\\\\\\\\\\/]sessions/,            // Existing persisted session file paths\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 746,
+      "before": "\"before\": \"{ pattern: /Forge — AI Software Engineering Agent/g, replacement: 'Omega — AI Software Engineering Agent' },\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 751,
+      "before": "\"before\": \"{ pattern: /Forge AI Engineering Agent/g, replacement: 'Omega AI Engineering Agent' },\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 756,
+      "before": "\"before\": \"{ pattern: /Forge AI Software Engineering Agent/g, replacement: 'Omega AI Software Engineering Agent' },\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 761,
+      "before": "\"before\": \"{ pattern: /Forge Studio/g, replacement: 'Omega Studio' },\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 766,
+      "before": "\"before\": \"{ pattern: /Forge Live Server/g, replacement: 'Omega Live Server' },\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 771,
+      "before": "\"before\": \"{ pattern: /Forge Live Sandbox/g, replacement: 'Omega Live Sandbox' },\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 776,
+      "before": "\"before\": \"{ pattern: /Forge Autonomous Studio/g, replacement: 'Omega Autonomous Studio' },\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 781,
+      "before": "\"before\": \"{ pattern: /Forge Sandbox/g, replacement: 'Omega Sandbox' },\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 786,
+      "before": "\"before\": \"{ pattern: /Forge Proof/g, replacement: 'Omega Proof' },\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 791,
+      "before": "\"before\": \"{ pattern: /Forge CLI/g, replacement: 'Omega CLI' },\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 796,
+      "before": "\"before\": \"{ pattern: /Forge Agent Core/g, replacement: 'Omega Agent Core' },\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 801,
+      "before": "\"before\": \"{ pattern: /'forge-local-frontier'/g, replacement: \\\"'omega-local-frontier'\\\" },\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 806,
+      "before": "\"before\": \"{ pattern: /name:\\\\s*'forge'/g, replacement: \\\"name: 'omega'\\\" },\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 811,
+      "before": "\"before\": \"{ pattern: /forge live/g, replacement: 'omega live' },\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 816,
+      "before": "\"before\": \"if (/package\\\\.json$/.test(filePath) && /\\\"@forge\\\\//.test(line)) return true;\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 821,
+      "before": "\"before\": \"if (/package\\\\.json$/.test(filePath) && /\\\"name\\\":\\\\s*\\\"forge\\\"/.test(line)) return true;\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 826,
+      "before": "\"before\": \"if (/package\\\\.json$/.test(filePath) && /\\\"forge\\\":/.test(line)) return true;\""
+    },
+    {
+      "file": "scripts/rename-inventory.json",
+      "line": 831,
+      "before": "\"before\": \"if (/forge/i.test(line)) {\""
+    }
+  ],
+  "skippedItems": [],
+  "summary": {
+    "totalApprovedExceptions": 123,
+    "totalRenamedTargets": 163
+  }
+}

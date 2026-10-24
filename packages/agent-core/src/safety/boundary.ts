@@ -62,10 +62,16 @@ export function resolveSafePath(inputPath: string, workspacePath: string): SafeP
     };
   }
 
-  // Check blocked paths
+  // Check blocked paths (at root or any nested depth)
   const relativePath = path.relative(normalizedWorkspace, normalizedResolved);
+  const segments = relativePath.split(/[\\/]/);
   for (const blocked of BLOCKED_PATHS) {
-    if (relativePath === blocked || relativePath.startsWith(blocked + path.sep)) {
+    if (
+      relativePath === blocked ||
+      relativePath.startsWith(blocked + path.sep) ||
+      segments.includes(blocked) ||
+      segments.some(seg => seg === blocked || seg.startsWith(blocked + '.'))
+    ) {
       return {
         safe: false,
         path: normalizedResolved,

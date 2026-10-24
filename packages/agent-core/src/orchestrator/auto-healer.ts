@@ -99,7 +99,7 @@ Provide the necessary tool call to fix the defect (e.g. edit_file or create_file
         messages: [
           {
             role: 'system',
-            content: 'You are the QA Auto-Healing engineer of Forge. Fix compiler, linter, and test errors surgically.',
+            content: 'You are the QA Auto-Healing engineer of Omega. Fix compiler, linter, and test errors surgically.',
           },
           { role: 'user', content: repairPrompt },
         ],

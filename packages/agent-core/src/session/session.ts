@@ -27,11 +27,18 @@ import {
 export class SessionManager {
   private workspacePath: string;
   private sessionsDir: string;
+  private fallbackSessionsDir: string;
   private activeSession: Session | null = null;
 
-  constructor(workspacePath: string, storeDir = '.forge/sessions') {
+  constructor(workspacePath: string, storeDir?: string) {
     this.workspacePath = path.resolve(workspacePath);
-    this.sessionsDir = path.join(this.workspacePath, storeDir);
+    if (storeDir) {
+      this.sessionsDir = path.join(this.workspacePath, storeDir);
+      this.fallbackSessionsDir = path.join(this.workspacePath, storeDir);
+    } else {
+      this.sessionsDir = path.join(this.workspacePath, '.omega/sessions');
+      this.fallbackSessionsDir = path.join(this.workspacePath, '.forge/sessions');
+    }
   }
 
   /**
@@ -132,9 +139,15 @@ export class SessionManager {
    * Load session from disk
    */
   async loadSession(sessionId: SessionId): Promise<Session | null> {
-    const filePath = path.join(this.sessionsDir, `${sessionId}.json`);
+    const primaryPath = path.join(this.sessionsDir, `${sessionId}.json`);
+    const fallbackPath = path.join(this.fallbackSessionsDir, `${sessionId}.json`);
     try {
-      const data = await fs.readFile(filePath, 'utf-8');
+      let data: string;
+      try {
+        data = await fs.readFile(primaryPath, 'utf-8');
+      } catch {
+        data = await fs.readFile(fallbackPath, 'utf-8');
+      }
       const session = JSON.parse(data) as Session;
       this.activeSession = session;
       return session;

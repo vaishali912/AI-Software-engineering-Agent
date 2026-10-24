@@ -9,6 +9,7 @@ import { exec } from 'node:child_process';
 import { promisify } from 'node:util';
 import * as path from 'node:path';
 import * as fs from 'node:fs/promises';
+import * as fsSync from 'node:fs';
 import { v4 as uuidv4 } from 'uuid';
 import { Checkpoint, CheckpointId, RunId } from '../types.js';
 
@@ -27,7 +28,19 @@ export class CheckpointManager {
 
   constructor(config: CheckpointManagerConfig) {
     this.workspacePath = path.resolve(config.workspacePath);
-    this.shadowDir = path.join(this.workspacePath, config.shadowDirName ?? '.forge-shadow-git');
+    if (config.shadowDirName) {
+      this.shadowDir = path.join(this.workspacePath, config.shadowDirName);
+    } else {
+      const omegaDir = path.join(this.workspacePath, '.omega-shadow-git');
+      const forgeDir = path.join(this.workspacePath, '.forge-shadow-git');
+      if (fsSync.existsSync(omegaDir)) {
+        this.shadowDir = omegaDir;
+      } else if (fsSync.existsSync(forgeDir)) {
+        this.shadowDir = forgeDir;
+      } else {
+        this.shadowDir = omegaDir;
+      }
+    }
   }
 
   /**
@@ -46,8 +59,27 @@ export class CheckpointManager {
       } catch {
         // Initialize shadow git with custom work-tree pointing to workspace
         await this.runGit(`init --initial-branch=main`);
-        await this.runGit(`config user.name "Forge Agent"`);
-        await this.runGit(`config user.email "agent@forge.local"`);
+        await this.runGit(`config user.name "Omega Agent"`);
+        await this.runGit(`config user.email "agent@omega.local"`);
+      }
+
+      // Ensure .omegaignore and .forgeignore patterns are excluded
+      try {
+        const infoExclude = path.join(this.shadowDir, '.git', 'info', 'exclude');
+        let extraExcludes = '';
+        const omegaIgnore = path.join(this.workspacePath, '.omegaignore');
+        const forgeIgnore = path.join(this.workspacePath, '.forgeignore');
+        if (fsSync.existsSync(omegaIgnore)) {
+          extraExcludes += '\n' + fsSync.readFileSync(omegaIgnore, 'utf8');
+        }
+        if (fsSync.existsSync(forgeIgnore)) {
+          extraExcludes += '\n' + fsSync.readFileSync(forgeIgnore, 'utf8');
+        }
+        if (extraExcludes) {
+          await fs.appendFile(infoExclude, extraExcludes, 'utf8');
+        }
+      } catch {
+        // Best-effort exclude sync
       }
 
       this.initialized = true;
@@ -120,6 +152,21 @@ export class CheckpointManager {
       await this.runGit(`checkout -f "${checkpoint.gitRef}"`);
       await this.runGit(`clean -fd`);
     } catch (err: unknown) {
+      // Compatibility fallback: try alt prefix (ckpt- vs omega-ckpt- vs forge-ckpt-)
+      const altRef = checkpoint.gitRef.startsWith('forge-')
+        ? checkpoint.gitRef.replace('forge-', 'omega-')
+        : checkpoint.gitRef.startsWith('omega-')
+        ? checkpoint.gitRef.replace('omega-', 'forge-')
+        : checkpoint.gitRef;
+      try {
+        if (altRef !== checkpoint.gitRef) {
+          await this.runGit(`checkout -f "${altRef}"`);
+          await this.runGit(`clean -fd`);
+          return;
+        }
+      } catch {
+        // Fall through to throw original error
+      }
       const msg = err instanceof Error ? err.message : String(err);
       throw new Error(`Failed to restore checkpoint ${checkpoint.id}: ${msg}`);
     }

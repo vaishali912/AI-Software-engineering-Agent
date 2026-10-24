@@ -239,7 +239,7 @@ export class SandboxRunner extends EventEmitter<SandboxEvents> {
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Forge Sandbox — Live Application Preview</title>
+  <title>Omega Sandbox — Live Application Preview</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b0f19; color: #f8fafc; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
     .card { background: #131b2e; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 36px; text-align: center; max-width: 460px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
@@ -251,7 +251,7 @@ export class SandboxRunner extends EventEmitter<SandboxEvents> {
 </head>
 <body>
   <div class="card">
-    <h2>⚡ Forge Live Sandbox Active</h2>
+    <h2>⚡ Omega Live Sandbox Active</h2>
     <p>The sandbox dev-server is listening on port 3001. As the multi-agent team (Architect, Coder, QA) builds components, this view hot-reloads automatically.</p>
     <div class="status-badge"><span class="pulse"></span> Sandboxed Subprocess Ready</div>
   </div>
