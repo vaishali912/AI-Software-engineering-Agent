@@ -6,6 +6,7 @@
  */
 
 import * as http from 'node:http';
+import * as os from 'node:os';
 import * as path from 'node:path';
 import * as fs from 'node:fs/promises';
 import { existsSync, createReadStream } from 'node:fs';
@@ -687,8 +688,23 @@ export class LiveServer {
   }
 
   private async listInstalledSkills(): Promise<Array<{ name: string; description: string }>> {
-    const skillsDir = path.join(this.workspacePath, '.agents', 'skills');
+    const candidateDirs = [
+      path.join(this.workspacePath, '.agents', 'skills'),
+      path.join(os.homedir(), '.gemini', 'config', 'skills'),
+    ];
     const results: Array<{ name: string; description: string }> = [];
+
+    let skillsDir: string | undefined;
+    for (const dir of candidateDirs) {
+      if (existsSync(dir)) {
+        skillsDir = dir;
+        break;
+      }
+    }
+
+    if (!skillsDir) {
+      return results;
+    }
 
     try {
       const entries = await fs.readdir(skillsDir, { withFileTypes: true });
@@ -709,7 +725,7 @@ export class LiveServer {
         }
       }
     } catch {
-      // Return empty if directory not found
+      // Return empty if directory cannot be read
     }
 
     return results;
